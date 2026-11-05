@@ -36,6 +36,8 @@ in
       rsync
       # drone cli for signing
       drone-cli
+      # msgmerge and msgfmt for translation syncing
+      gettext
     ]);
   # Installed for every architecture: only install the lib outputs
   multiPkgs = pkgs: (with pkgs; [ ]);

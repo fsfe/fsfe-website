@@ -4,7 +4,7 @@
 #
 """Store the xpaths that may legitimately differ between language variants.
 
-Used by the xml structure check.
+Used by the xml structure check and the translation sync.
 """
 
 STRUCTURE_WHITELIST = {
@@ -13,6 +13,7 @@ STRUCTURE_WHITELIST = {
     "//a/@title",  # link titles can be translated
     "//discussion/@href",  # Mastodon links can be in different langs
     "//input[@name='language']",  # Input language types
+    "//input[@name='language']/@value",  # the form's language, a string in PO files
     "//label[@for='address']",  # some input labels that need translating
     "//label[@for='email']",
     "//label[@for='name']",

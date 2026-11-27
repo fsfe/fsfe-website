@@ -9,3 +9,5 @@ If you have the correct permission, you will see a blue new build button in the 
 After it is pressed, a popup for the new build will appear on-screen. Select the branch the wish to build, `master` or `test`.
 
 To pass extra arguments to the build script add a parameter with key `EXTRA_FLAGS` and the values being an unquoted list of arguments. For example to do a full build that also deletes cached dependencies one would do `--full --clean-cache`. Be sure and hit the add message on the right after setting to actually enable the parameter for the build. Then hit create, and away we go.
+
+A scheduled job also syncs the translations with Weblate and pushes the result to master; see [Weblate and the translation sync](./weblate.md).

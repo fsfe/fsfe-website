@@ -144,7 +144,125 @@ volumes:
     host:
       path: /run/user/1001/docker.sock
 ---
-kind: signature
-hmac: 401498225cd0b7d0b3b112f077e2cab1c5f58872f1eec9da14500021c2994628
+# Keeps the priority pages' hand-written translations in step with Weblate.
+# Runs on every push to master and every cron job on master; see
+# docs/weblate.md.
+kind: pipeline
+type: docker
+name: translation-sync
 
+clone:
+  # A full clone, not a shallow one: the sync reads each English page's
+  # history with git log --follow to find the version a translation was made
+  # from.
+  depth: 0
+
+steps:
+  # Rewrites the PO files and pages and commits the result, in a throwaway
+  # clone. It runs the sync's Python dependencies from PyPI, so that code gets
+  # no secrets, no network and no write access to the workspace: push runs
+  # git and its script from the workspace, with the credential. Were the
+  # workspace writable, a compromised dependency could rewrite the script to
+  # send the credential anywhere. Weblate isn't locked: the sync only reads
+  # master, and Weblate only writes its weblate/translation branch.
+  - name: sync
+    image: docker:29
+    environment:
+      # Environment variables necessary for rootless Docker
+      XDG_RUNTIME_DIR: "/run/user/1001"
+      DOCKER_HOST: "unix:///run/user/1001/docker.sock"
+      # Identity of the sync commit.
+      GIT_AUTHOR_NAME: FSFE translation sync
+      GIT_AUTHOR_EMAIL: translators@lists.fsfe.org
+      GIT_COMMITTER_NAME: FSFE translation sync
+      GIT_COMMITTER_EMAIL: translators@lists.fsfe.org
+    volumes:
+      # Mounting Docker socket of rootless docker user
+      - name: dockersock
+        path: /run/user/1001/docker.sock
+    commands:
+      # Sync the latest master, not the commit the build started on. It goes
+      # to its own branch, as the workspace may have master checked out; push
+      # reads it back as the commit the sync started from.
+      - git fetch --quiet origin +master:refs/heads/translation-sync
+      # The clone the sync container gets, with the full history, which the
+      # sync needs to find the English page each translation was made from.
+      # --no-local copies the objects rather than hard-linking them, so the
+      # container can't change the workspace's objects through the links.
+      - rm -rf .sync
+      - git clone --quiet --no-local --branch translation-sync . .sync
+      # Path of this workspace on the host, to mount the clone into the sync
+      # container.
+      - export FSFE_WEBSITE_HOST_SOURCE_CODE=$(docker container inspect "$HOSTNAME" --format '{{ range .Mounts }}{{ if eq .Destination "/drone/src" }}{{ .Source }}{{ end }}{{ end }}')
+      # Builds the pre-commit image, which has git, gettext's msgmerge, uv,
+      # Python and every locked dependency, from the clone, so it matches the
+      # uv.lock the sync runs with. The pre-commit pipeline builds the same
+      # image on this host, so this is normally all cached layers; the
+      # dependency layer rebuilds only when uv.lock or a pyproject.toml
+      # changes. Without --pull, the base images come from the host's cache.
+      # --iidfile writes the ID of the image just built, which docker run
+      # below uses rather than the fsfe-websites-pre-commit tag, which any
+      # pipeline on the host, such as a pull request's, can retag meanwhile.
+      - docker build --quiet --iidfile /tmp/pre-commit.iid --file .sync/pre-commit.Dockerfile .sync
+      # Mounts only the clone. --network none keeps PyPI code away from the
+      # network, and UV_OFFLINE=1 makes uv fail at once, rather than retry, if
+      # it ever needs something not in the image.
+      - >-
+        docker run --rm --network none
+        --volume "$FSFE_WEBSITE_HOST_SOURCE_CODE/.sync:/website-source"
+        --env GIT_AUTHOR_NAME --env GIT_AUTHOR_EMAIL
+        --env GIT_COMMITTER_NAME --env GIT_COMMITTER_EMAIL
+        --env UV_OFFLINE=1
+        --entrypoint uv
+        "$(cat /tmp/pre-commit.iid)"
+        run --locked --package fsfe-website-build tools/sync_translations.py --commit
+
+  # Pushes the sync commit to master. Only this step sees the git credential.
+  - name: push
+    # Used for its git; the Docker socket is not mounted.
+    image: docker:29
+    environment:
+      # A git.fsfe.org user, and its access token, allowed to push to master.
+      GIT_PUSH_USER:
+        from_secret: translation_sync_git_user
+      GIT_PUSH_TOKEN:
+        from_secret: translation_sync_git_token
+    commands:
+      # Pushes only a commit that looks like the sync's: exactly one commit on
+      # top of master now, with the trailer tools/sync_translations.py adds,
+      # that only changes files under translations/ and translated, not
+      # English, pages, as plain files, not links or executables. So a
+      # compromised dependency can
+      # at worst change translations, which stay in the history for review,
+      # not CI config, code or the build. The checks run in a fresh bare
+      # repository, as the sync's clone may hold planted git hooks or config
+      # to steal the token, and the script runs from the workspace, which the
+      # sync couldn't write. A sync that committed nothing pushes nothing, even
+      # when master has moved on. If master moved during the sync, the step
+      # fails and the next run syncs again.
+      - sh tools/push_translation_sync.sh /drone/src https://git.fsfe.org/FSFE/fsfe-website.git
+
+trigger:
+  branch:
+    - master
+  # A push brings English changes to Weblate and merged Weblate work to the
+  # pages at once. The sync's own commit starts one more run, which commits
+  # nothing. A cron job, such as the nightly rebuild, retries a run that
+  # failed. Not pull_request: the push step holds a credential that can push
+  # to master.
+  event:
+    - cron
+    - push
+
+node:
+  cont2: noris
+
+volumes:
+  # Define Docker socket of rootless docker user
+  - name: dockersock
+    host:
+      path: /run/user/1001/docker.sock
+---
+kind: signature
+hmac: 3674129fc5f0d5328dc4f648f1eb071077000dde8f0f073c13fbdcc25d7fd79d
 ...

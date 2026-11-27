@@ -74,6 +74,8 @@ Join them to spread the message of our community in all over Europe and beyond. 
 
 You can see the current status of translation progress of fsfe.org at [status.fsfe.org/translations](https://status.fsfe.org/translations)
 
+The priority pages can also be translated on [Weblate](https://hosted.weblate.org/projects/fsfe/). See [translating with Weblate](./docs/translating.md) for how it stays in step with the hand-written translations.
+
 ## Build
 
 [See the docs for more comprehesive and beginner-friendly documentation](https://docs.fsfe.org/en/techdocs/mainpage/buildlocally).
@@ -138,4 +140,3 @@ While most small changes can be tested adequately by building locally some large
 ## Status Viewing
 
 The status of builds of [fsfe.org](https://fsfe.org) and [test.fsfe.org](https://test.fsfe.org) can be viewed at [status.fsfe.org](https://status.fsfe.org)
-

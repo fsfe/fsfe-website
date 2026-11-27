@@ -4,7 +4,7 @@
 #
 """Store data on translation priorities.
 
-Used by the translation status page.
+Used by the translation status page and the translation sync.
 """
 
 PRIORITIES_AND_SEARCHES = {

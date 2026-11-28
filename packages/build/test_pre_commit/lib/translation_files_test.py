@@ -8,7 +8,12 @@ import polib
 import pytest
 from fsfe_website_build.lib import translation_files
 from fsfe_website_build.lib.misc import run_command
-from fsfe_website_build.lib.translation_files import commit, sync
+from fsfe_website_build.lib.translation_files import (
+    commit,
+    master_of,
+    sync,
+    unpublishable,
+)
 from fsfe_website_build.lib.translation_sync import SYNCED_BY, Outcome, template
 from fsfe_website_build.lib.translation_units import parse
 
@@ -187,3 +192,40 @@ def edits_since_last_sync_test() -> None:
     assert (pages, warnings) == ([DE], [])
     assert parse(DE).findtext("body/p") == "Weblate"
     assert parse(DE).findtext("translator") == "Ben"
+
+
+def master_of_test() -> None:
+    assert master_of(_po_path("de")) == MASTER_PATH
+
+
+@pytest.mark.parametrize(
+    ("flags", "unsafe"), [([], True), (["fuzzy"], False)], ids=["translated", "fuzzy"]
+)
+def unpublishable_test(flags: list[str], *, unsafe: bool) -> None:
+    sync()
+    po = polib.pofile(str(_po_path("de")), wrapwidth=0)
+    entry = po.find("Free Software")
+    entry.msgstr, entry.flags = '<a href="javascript:x">Freie</a> Software', flags
+    po.save(str(_po_path("de")))
+    assert ("Unsafe link" in (unpublishable(_po_path("de")) or "")) is unsafe
+
+
+def unpublishable_broken_test() -> None:
+    sync()
+    _po_path("de").write_text("msgid")
+    assert unpublishable(_po_path("de"))
+
+
+def dotted_name_test() -> None:
+    master = Path("fsfe.org/activities/x.1.en.xhtml")
+    master.parent.mkdir()
+    master.write_text(MASTER)
+    git("add", ".")
+    git("commit", "-qm", "dotted")
+    sync()
+    po = template(parse(master))
+    for entry in po:
+        entry.msgstr = "Logiciel libre"
+    Path("translations/fsfe.org/activities/x.1.xhtml.fr.po").write_text(str(po))
+    pages, _ = sync()
+    assert pages == [Path("fsfe.org/activities/x.1.fr.xhtml")]

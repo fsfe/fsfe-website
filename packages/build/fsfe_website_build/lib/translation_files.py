@@ -21,7 +21,9 @@ from fsfe_website_build.lib.misc import get_basepath, run_command, update_if_cha
 from fsfe_website_build.lib.translation_priorities import PRIORITIES_AND_SEARCHES
 from fsfe_website_build.lib.translation_sync import (
     SYNCED_BY,
+    WRAP_WIDTH,
     last_sync,
+    render_error,
     sync_pair,
     synced,
     template,
@@ -71,7 +73,21 @@ def _supported() -> set[str]:
 def _load(path: Path) -> polib.POFile:
     # polib silently drops entries it can't parse, which msgfmt rejects.
     run_command(["msgfmt", "--output-file=/dev/null", str(path)])
-    return polib.pofile(str(path), wrapwidth=0)
+    return polib.pofile(str(path), wrapwidth=WRAP_WIDTH)
+
+
+def master_of(po_path: Path) -> Path:
+    """Return the master a PO file in translations/ translates."""
+    stem = get_basepath(po_path.relative_to(TRANSLATIONS))
+    return stem.with_suffix(f".en{stem.suffix}")
+
+
+def unpublishable(po_path: Path) -> str | None:
+    """Return why the sync would refuse to publish the PO file's translations."""
+    try:
+        return render_error(parse(master_of(po_path)), _load(po_path))
+    except _PAIR_ERRORS as error:
+        return str(error)
 
 
 def _save(path: Path, po: polib.POFile) -> None:
@@ -103,6 +119,7 @@ class _Run:
     kept: set[Path] = field(default_factory=set)
 
     def master(self, master: Path) -> None:
+        """Save the master's template and sync each of its translations."""
         base = get_basepath(master)
         stem = TRANSLATIONS / f"{base}{master.suffix}"
         try:
@@ -130,7 +147,7 @@ class _Run:
         for language in sorted(languages - {"en"}):
             self.pair(
                 master,
-                base.with_suffix(f".{language}{master.suffix}"),
+                master.parent / f"{base.name}.{language}{master.suffix}",
                 stem.with_name(f"{stem.name}.{language}.po"),
             )
 
@@ -152,6 +169,7 @@ class _Run:
             self.kept.add(po_path)
 
     def delete_orphans(self) -> None:
+        """Delete the PO files and templates this run didn't keep."""
         for stale in [*TRANSLATIONS.rglob("*.po"), *TRANSLATIONS.rglob("*.pot")]:
             if stale not in self.kept:
                 stale.unlink()

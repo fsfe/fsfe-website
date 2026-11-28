@@ -5,35 +5,13 @@
 """Lib functions used mainly in checks mainly for testing a file."""
 
 import copy
-import logging
 import re
-import sys
 from typing import TYPE_CHECKING
 
 from lxml import etree
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
-    from pathlib import Path
-
-logger = logging.getLogger(__name__)
-
-
-def compare_files(
-    file1: Path,
-    file2: Path,
-    xpaths_to_ignore: Iterable[str] | None = None,
-    _path: str = "",
-) -> list[str]:
-    """Compare two xml files, passes as paths."""
-    try:
-        parser = etree.XMLParser(remove_comments=True)
-        t1, t2 = etree.parse(file1, parser), etree.parse(file2, parser)
-    except etree.XMLSyntaxError as e:
-        logger.critical("XML parse error: %s", e)
-        sys.exit(1)
-
-    return compare_elements(t1.getroot(), t2.getroot(), xpaths_to_ignore)
 
 
 def _delete_by_xpaths(root: etree.Element, xpaths: Iterable[str]) -> None:

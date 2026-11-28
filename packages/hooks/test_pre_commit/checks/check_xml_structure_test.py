@@ -10,18 +10,19 @@ if TYPE_CHECKING:
     from multiprocessing.pool import ThreadPool
     from pathlib import Path
 
-ENGLISH = "<html><version>1</version><p>Hello</p></html>"
+ENGLISH = "<html><version>1</version><p>A</p><div><p>B</p></div></html>"
 
 
 @pytest.mark.parametrize(
     ("translation", "passed"),
     [
-        ("<html><version>1</version><p>Hallo</p></html>", True),
-        ("<html><version>1</version><div>Hallo</div></html>", False),
+        ("<html><version>1</version><p>C</p><div><p>D</p></div></html>", True),
+        ("<html><version>1</version><div>C</div><div><p>D</p></div></html>", False),
+        ("<html><version>1</version><p>C</p><div>E <p>D</p></div></html>", False),
         ("<html><version>0</version><div>Hallo</div></html>", True),
         ("<html><version>one</version></html>", False),
     ],
-    ids=["same", "different", "outdated", "unreadable"],
+    ids=["same", "different", "misplaced-text", "outdated", "unreadable"],
 )
 def xml_structure_test(
     tmp_path: Path,
@@ -38,4 +39,14 @@ def xml_structure_test(
 def no_english_skips_test(tmp_path: Path, pool: ThreadPool) -> None:
     german = tmp_path / "page.de.xhtml"
     german.write_text("<html/>")
+    assert check([german], pool)[0]
+
+
+def texts_subset_passes_test(tmp_path: Path, pool: ThreadPool) -> None:
+    (tmp_path / "texts.en.xml").write_text(
+        "<textset><version>1</version>"
+        '<text id="a">A</text><text id="b">B</text></textset>'
+    )
+    german = tmp_path / "texts.de.xml"
+    german.write_text('<textset><version>1</version><text id="b">Be</text></textset>')
     assert check([german], pool)[0]

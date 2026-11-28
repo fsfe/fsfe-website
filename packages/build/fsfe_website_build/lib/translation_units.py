@@ -18,6 +18,7 @@ import copy
 import re
 from collections import Counter
 from dataclasses import dataclass
+from html import unescape
 from html.entities import html5
 from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
@@ -29,7 +30,7 @@ from fsfe_website_build.lib.checks import compare_elements
 from fsfe_website_build.lib.translation_structure import STRUCTURE_WHITELIST
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
 TRANSLATOR = "translator"
@@ -52,7 +53,7 @@ _LINKS = "//@href | //@src"
 # Attributes are often swept across a master and its translations with only the
 # master's version bumped. Older masters predate <translator>, which was added
 # without a version bump.
-_ALIGN_WHITELIST = {"//*/@*", f"/*/{TRANSLATOR}"}
+_ALIGN_WHITELIST = frozenset({"//*/@*", f"/*/{TRANSLATOR}"})
 
 
 @dataclass(frozen=True)
@@ -81,6 +82,8 @@ _SPACES = re.compile(f"[{_WHITESPACE}]+")
 # HTML's named entities, such as &nbsp;, which Weblate accepts but XML lacks. The
 # website writes their characters instead.
 _ENTITY = re.compile(r"&([A-Za-z][A-Za-z0-9]*);")
+# unescape() alone also takes references without a semicolon, as in "?a=1&section=2".
+_REFERENCE = re.compile(r"&#?[A-Za-z0-9]+;")
 
 
 def parse_page(source: Path | bytes) -> etree._Element:
@@ -150,7 +153,10 @@ def _normalise_spaces(text: str) -> str:
 
 
 def _inner_markup(elem: etree._Element) -> str:
-    """Return the element's inner markup, verbatim if it is or holds a <pre>."""
+    """Return the element's inner markup, verbatim if it is or holds a <pre>.
+
+    A text keeps its outer spaces, as the footer joins some to a name or a link.
+    """
     fragment = _without_comments(elem)
     verbatim = bool(elem.xpath("ancestor-or-self::pre | .//pre"))
     if not verbatim:
@@ -162,7 +168,7 @@ def _inner_markup(elem: etree._Element) -> str:
     markup = escape(fragment.text or "") + "".join(
         etree.tostring(child, encoding="unicode", with_tail=True) for child in fragment
     )
-    return markup if verbatim else markup.strip(_WHITESPACE)
+    return markup if verbatim or elem.tag == KEYED else markup.strip(_WHITESPACE)
 
 
 def _read_slot(elem: etree._Element, attribute: str | None) -> str:
@@ -188,6 +194,8 @@ def _replace_html_entities(markup: str) -> str:
 
 def _write_slot(elem: etree._Element, attribute: str | None, value: str) -> None:
     if attribute is not None:
+        if attribute in _TEXT_ATTRIBUTES:
+            value = _REFERENCE.sub(lambda match: unescape(match[0]), value)
         elem.set(attribute, value)
         return
     try:
@@ -204,7 +212,7 @@ def _write_slot(elem: etree._Element, attribute: str | None, value: str) -> None
 
 def _parse_markup(string: str) -> etree._Element:
     try:
-        return etree.fromstring(f"<_>{string}</_>", _PARSER)
+        return etree.fromstring(f"<_>{_replace_html_entities(string)}</_>", _PARSER)
     except etree.XMLSyntaxError:
         # A text attribute's string is unescaped, so an "&" in it is no markup.
         plain = etree.Element("_")
@@ -212,9 +220,14 @@ def _parse_markup(string: str) -> etree._Element:
         return plain
 
 
-def same_markup(ours: str, theirs: str) -> bool:
-    """Return whether two strings have the same markup, attribute values aside."""
-    return not compare_elements(_parse_markup(ours), _parse_markup(theirs), {"//*/@*"})
+def translation_fits(msgid: str, msgstr: str) -> bool:
+    """Return whether a translation can be published for a changed master string."""
+    ours, theirs = _parse_markup(msgid), _parse_markup(msgstr)
+    return not (
+        compare_elements(ours, theirs, _RENDER_WHITELIST)
+        or _kept_errors(ours, theirs)
+        or _link_errors(ours, theirs)
+    )
 
 
 def _units_with_slots(
@@ -248,7 +261,9 @@ def _text_paths(root: etree._Element) -> set[str]:
 def is_keyed(root: etree._Element) -> bool:
     """Return whether the file is a list of strings named by id, not a page.
 
-    Some pages hold texts for their XSL beside their body.
+    A page that holds texts for its XSL beside its body still counts as a
+    page: the file counts as keyed only when it holds nothing but texts and
+    a version.
     """
     children = {str(child.tag) for child in root.iterchildren(etree.Element)}
     return KEYED in children and children <= {KEYED, "version"}
@@ -261,9 +276,15 @@ def _keyed_units(root: etree._Element) -> list[tuple[Unit, etree._Element]]:
     ]
 
 
-def _find_key(root: etree._Element, key: str) -> etree._Element | None:
-    found = root.xpath(f"{KEYED}[@id=$key]", key=key)
-    return found[0] if found else None
+def _pair_keyed_units(
+    master: etree._Element, localized: etree._Element
+) -> Iterator[tuple[Unit, etree._Element, str, etree._Element]]:
+    """Yield each translated string of a keyed file, with its translation."""
+    translated = {unit.msgctxt: (unit.msgid, e) for unit, e in _keyed_units(localized)}
+    for unit, ours in _keyed_units(master):
+        value, theirs = translated.get(unit.msgctxt, ("", None))
+        if value.strip() and theirs is not None:
+            yield unit, ours, value, theirs
 
 
 def extract_units(master: etree._Element) -> list[Unit]:
@@ -276,47 +297,47 @@ def extract_units(master: etree._Element) -> list[Unit]:
     return units
 
 
-def find_misalignments(master: etree._Element, localized: etree._Element) -> str | None:
-    """Return why the translation doesn't line up with the master, or None if it does.
+def find_misalignments(
+    master: etree._Element,
+    localized: etree._Element,
+    ignored: Iterable[str] = _ALIGN_WHITELIST,
+) -> list[str]:
+    """Return why the translation doesn't line up with the master, empty if it does.
 
     A keyed file's strings are paired by id, and each must line up on its own.
+    By default every attribute is ignored, as a page the sync publishes takes
+    its attributes from the master. The structure check ignores fewer parts,
+    as the website publishes a hand-written page with its own attributes.
     """
     if is_keyed(master):
-        for _, ours in _keyed_units(master):
-            theirs = _find_key(localized, ours.get("id", ""))
-            if (
-                theirs is not None
-                and _inner_markup(theirs)
-                and (
-                    errors := compare_elements(
-                        _without_comments(ours),
-                        _without_comments(theirs),
-                        _ALIGN_WHITELIST,
-                    )
-                )
-            ):
-                return f"<{KEYED} id={ours.get('id')!r}>: {errors[0]}"
-        return None
-    if errors := compare_elements(
-        _without_comments(master), _without_comments(localized), _ALIGN_WHITELIST
-    ):
-        return errors[0]
-    if extra := _text_paths(localized) - _text_paths(master):
-        return f"Text where the master has none: {min(extra)}"
-    return None
+        return [
+            f"<{KEYED} id={unit.msgctxt!r}>: {error}"
+            for unit, ours, _, theirs in _pair_keyed_units(master, localized)
+            for error in compare_elements(
+                _without_comments(ours), _without_comments(theirs), ignored
+            )
+        ]
+    return compare_elements(
+        _without_comments(master), _without_comments(localized), ignored
+    ) or [
+        f"Text where the master has none: {path}"
+        for path in sorted(_text_paths(localized) - _text_paths(master))
+    ]
 
 
 def pair_translations(
     master: etree._Element, localized: etree._Element
-) -> dict[Unit, str] | None:
-    """Pair each master string with its translation, or None if they don't line up.
+) -> dict[Unit, str] | str:
+    """Pair each master string with its translation, or return why they don't line up.
 
     Strings the translation leaves empty are left out, as untranslated.
     """
-    if find_misalignments(master, localized):
-        return None
+    if reasons := find_misalignments(master, localized):
+        return reasons[0]
     if is_keyed(master):
-        return _align_keyed(master, localized)
+        return {
+            unit: value for unit, _, value, _ in _pair_keyed_units(master, localized)
+        }
     tree = master.getroottree()
     pairs: dict[Unit, str] = {}
     for unit, elem, attribute in _units_with_slots(master):
@@ -328,23 +349,18 @@ def pair_translations(
     return pairs
 
 
-def _align_keyed(master: etree._Element, localized: etree._Element) -> dict[Unit, str]:
-    pairs: dict[Unit, str] = {}
-    for unit, ours in _keyed_units(master):
-        theirs = _find_key(localized, ours.get("id", ""))
-        if theirs is not None and (value := _inner_markup(theirs)):
-            pairs[unit] = value
-    return pairs
-
-
 def _is_safe_link(link: etree._ElementUnicodeResult) -> bool:
-    """Return whether a link is relative or on fsfe.org, or else an outside page.
+    """Return whether a link is safe to publish.
 
-    Only an href may point outside, and never with a scheme that may run code.
+    A safe link is relative, on fsfe.org, or an outside page. Only an href may
+    point outside, and never with a scheme that may run code.
     """
     # Browsers read a backslash as a slash, so "\\host" is "//host" and
     # "https://evil\@fsfe.org" goes to evil.
-    url = urlsplit(link.replace("\\", "/"))
+    try:
+        url = urlsplit(link.replace("\\", "/"))
+    except ValueError:  # Such as an unclosed IPv6 host, "https://[::1".
+        return False
     host = url.hostname or ""
     relative = not url.scheme and not url.netloc
     on_fsfe = url.scheme in {"", "http", "https"} and (

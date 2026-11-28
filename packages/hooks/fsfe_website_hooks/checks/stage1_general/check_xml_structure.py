@@ -9,14 +9,12 @@ import re
 from collections import defaultdict
 from typing import TYPE_CHECKING
 
-from fsfe_website_build.lib.checks import (
-    compare_files,
-)
 from fsfe_website_build.lib.misc import (
     get_basepath,
     get_version,
 )
 from fsfe_website_build.lib.translation_structure import STRUCTURE_WHITELIST
+from fsfe_website_build.lib.translation_units import misalignment, parse
 
 if TYPE_CHECKING:
     import multiprocessing.pool
@@ -28,19 +26,20 @@ CRITICAL = True
 ALLOWED_EXTENSIONS = {".xhtml", ".xml"}
 
 
-def _job(master: Path, other: Path, whitelist: set[str]) -> str | None:
+def _job(master: Path, other: Path) -> str | None:
     """Return a result string for starmap."""
     try:
         if get_version(master) != get_version(other):
             return None
-        errs = compare_files(master, other, whitelist)
-        return (
-            f"There were differences between {master} and {other}:\n{'\n'.join(errs)}"
-            if errs
-            else None
-        )
+        # The translation sync's own check, so CI catches what it can't sync.
+        error = misalignment(parse(master), parse(other), STRUCTURE_WHITELIST)
     except Exception as e:
         return f"Exception occurred comparing {master} and {other}: ERROR {e}"
+    return (
+        f"There were differences between {master} and {other}:\n{error}"
+        if error
+        else None
+    )
 
 
 def check(files: list[Path], pool: multiprocessing.pool.Pool) -> tuple[bool, str]:
@@ -51,7 +50,7 @@ def check(files: list[Path], pool: multiprocessing.pool.Pool) -> tuple[bool, str
         path = file.resolve()
         groups[(get_basepath(path), path.suffix)].append(path)
 
-    tasks: list[tuple[Path, Path, set[str]]] = []
+    tasks: list[tuple[Path, Path]] = []
     for path_data, paths in groups.items():
         basepath, suffix = path_data
         if (master := basepath.parent / f"{basepath.name}.en{suffix}").exists():
@@ -60,11 +59,7 @@ def check(files: list[Path], pool: multiprocessing.pool.Pool) -> tuple[bool, str
                 if master in paths
                 else paths
             )
-            tasks.extend(
-                (master, path, STRUCTURE_WHITELIST)
-                for path in translations
-                if path != master
-            )
+            tasks.extend((master, path) for path in translations if path != master)
         else:
             logger.warning(
                 "No english translation of %s with suffix %s exists - skipping",

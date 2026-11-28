@@ -10,7 +10,6 @@ from collections import defaultdict
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from fsfe_website_build.lib.checks import compare_files
 from fsfe_website_build.lib.misc import (
     get_basepath,
     get_version,
@@ -18,6 +17,8 @@ from fsfe_website_build.lib.misc import (
     run_command,
     update_if_changed,
 )
+from fsfe_website_build.lib.translation_structure import STRUCTURE_WHITELIST
+from fsfe_website_build.lib.translation_units import misalignment, parse
 from lxml import etree
 
 if TYPE_CHECKING:
@@ -32,8 +33,8 @@ def _job(
     """Return a one-line result string for starmap."""
     if get_version(master) != get_version(other):
         return None
-    errs = compare_files(master, other, whitelist)
-    return (master, other, f"{'; '.join(errs)}") if errs else None
+    error = misalignment(parse(master), parse(other), whitelist)
+    return (master, other, error) if error else None
 
 
 def run(source: Path, languages: list[str], processes: int, working_dir: Path) -> None:  # noqa: ARG001
@@ -59,21 +60,6 @@ def run(source: Path, languages: list[str], processes: int, working_dir: Path) -
             and lang_from_filename(path) in languages
         }
     )
-    whitelist = [
-        "//a/@href",  # we often link to different languages
-        "//*/@alt",  # alt text for a variety of elements
-        "//a/@title",  # link titles can be translated
-        "//discussion/@href",  # Mastodon links can be in different langs
-        "//input[@name='language']",  # Input language types
-        "//label[@for='address']",  # some input labels that need translating
-        "//label[@for='email']",
-        "//label[@for='name']",
-        "//label[@for='phone']",
-        "//label[@for='zip']",
-        "//source/@src",  # videos can have different links
-        "//track/@label",  # Language label, used in some track elements
-        "//track/@srclang",  # Languages, used in some track elements
-    ]
     groups: defaultdict[Path, list[Path]] = defaultdict(list)
     for path in all_files:
         groups[get_basepath(path)].append(path)
@@ -87,7 +73,9 @@ def run(source: Path, languages: list[str], processes: int, working_dir: Path) -
         if not master:
             logger.debug("No english translation  of %s - skipped", basepath)
             continue
-        tasks.extend((master, path, whitelist) for path in paths if path != master)
+        tasks.extend(
+            (master, path, STRUCTURE_WHITELIST) for path in paths if path != master
+        )
 
     with multiprocessing.Pool(processes) as pool:
         filtered_results = [

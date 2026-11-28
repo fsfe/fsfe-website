@@ -18,6 +18,7 @@ import copy
 import re
 from collections import Counter
 from dataclasses import dataclass
+from html import unescape
 from html.entities import html5
 from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
@@ -29,7 +30,7 @@ from fsfe_website_build.lib.checks import compare_elements
 from fsfe_website_build.lib.translation_structure import STRUCTURE_WHITELIST
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
 TRANSLATOR = "translator"
@@ -52,7 +53,7 @@ _LINKS = "//@href | //@src"
 # Attributes are often swept across a master and its translations with only the
 # master's version bumped. Older masters predate <translator>, which was added
 # without a version bump.
-_ALIGN_WHITELIST = {"//*/@*", f"/*/{TRANSLATOR}"}
+_ALIGN_WHITELIST = frozenset({"//*/@*", f"/*/{TRANSLATOR}"})
 
 
 @dataclass(frozen=True)
@@ -183,7 +184,8 @@ def _characters(markup: str) -> str:
 
 def _set(elem: etree._Element, attribute: str | None, value: str) -> None:
     if attribute is not None:
-        elem.set(attribute, value)
+        text = attribute in _TEXT_ATTRIBUTES
+        elem.set(attribute, unescape(value) if text else value)
         return
     try:
         fragment = etree.fromstring(f"<_>{_characters(value)}</_>", _PARSER)
@@ -239,7 +241,9 @@ def _text_paths(root: etree._Element) -> set[str]:
 def is_keyed(root: etree._Element) -> bool:
     """Return whether the file is a list of strings named by id, not a page.
 
-    Some pages hold texts for their XSL beside their body.
+    A page that holds texts for its XSL beside its body still counts as a
+    page: the file counts as keyed only when it holds nothing but texts and
+    a version.
     """
     children = {child.tag for child in root.iterchildren(etree.Element)}
     return KEYED in children and children <= {KEYED, "version"}
@@ -265,41 +269,37 @@ def extract(master: etree._Element) -> list[Unit]:
     return units
 
 
-def misalignment(master: etree._Element, localized: etree._Element) -> str | None:
+def misalignment(
+    master: etree._Element,
+    localized: etree._Element,
+    ignored: Iterable[str] = _ALIGN_WHITELIST,
+) -> str | None:
     """Return why the translation doesn't line up with the master, or None if it does.
 
     A keyed file's strings are paired by id, and each must line up on its own.
+    By default every attribute is ignored, as a page the sync publishes takes
+    its attributes from the master. The structure check ignores fewer parts,
+    as the website publishes a hand-written page with its own attributes.
     """
     if is_keyed(master):
-        for _, ours in _keyed(master):
-            theirs = _find_key(localized, ours.get("id", ""))
-            if (
-                theirs is not None
-                and _inner(theirs)
-                and (
-                    errors := compare_elements(
-                        _bare(ours), _bare(theirs), _ALIGN_WHITELIST
-                    )
-                )
-            ):
-                return f"<{KEYED} id={ours.get('id')!r}>: {errors[0]}"
-        return None
-    if errors := compare_elements(_bare(master), _bare(localized), _ALIGN_WHITELIST):
+        pairs = _align_keyed(master, localized, ignored)
+        return pairs if isinstance(pairs, str) else None
+    if errors := compare_elements(_bare(master), _bare(localized), ignored):
         return errors[0]
     if extra := _text_paths(localized) - _text_paths(master):
         return f"Text where the master has none: {min(extra)}"
     return None
 
 
-def align(master: etree._Element, localized: etree._Element) -> dict[Unit, str] | None:
-    """Pair each master string with its translation, or None if they don't line up.
+def align(master: etree._Element, localized: etree._Element) -> dict[Unit, str] | str:
+    """Pair each master string with its translation, or return why they don't line up.
 
     Strings the translation leaves empty are left out, as untranslated.
     """
-    if misalignment(master, localized):
-        return None
     if is_keyed(master):
-        return _align_keyed(master, localized)
+        return _align_keyed(master, localized, _ALIGN_WHITELIST)
+    if reason := misalignment(master, localized):
+        return reason
     tree = master.getroottree()
     pairs: dict[Unit, str] = {}
     for unit, elem, attribute in _units(master):
@@ -311,23 +311,32 @@ def align(master: etree._Element, localized: etree._Element) -> dict[Unit, str] 
     return pairs
 
 
-def _align_keyed(master: etree._Element, localized: etree._Element) -> dict[Unit, str]:
+def _align_keyed(
+    master: etree._Element, localized: etree._Element, ignored: Iterable[str]
+) -> dict[Unit, str] | str:
     pairs: dict[Unit, str] = {}
     for unit, ours in _keyed(master):
         theirs = _find_key(localized, ours.get("id", ""))
-        if theirs is not None and (value := _inner(theirs)):
-            pairs[unit] = value
+        if theirs is None or not (value := _inner(theirs)):
+            continue
+        if errors := compare_elements(_bare(ours), _bare(theirs), ignored):
+            return f"<{KEYED} id={ours.get('id')!r}>: {errors[0]}"
+        pairs[unit] = value
     return pairs
 
 
 def _is_safe(link: etree._ElementUnicodeResult) -> bool:
-    """Return whether a link is relative or on fsfe.org, or else an outside page.
+    """Return whether a link is safe to publish.
 
-    Only an href may point outside, and never with a scheme that may run code.
+    A safe link is relative, on fsfe.org, or an outside page. Only an href may
+    point outside, and never with a scheme that may run code.
     """
     # Browsers read a backslash as a slash, so "\\host" is "//host" and
     # "https://evil\@fsfe.org" goes to evil.
-    url = urlsplit(link.replace("\\", "/"))
+    try:
+        url = urlsplit(link.replace("\\", "/"))
+    except ValueError:  # Such as an unclosed IPv6 host, "https://[::1".
+        return False
     host = url.hostname or ""
     relative = not url.scheme and not url.netloc
     on_fsfe = url.scheme in {"", "http", "https"} and (

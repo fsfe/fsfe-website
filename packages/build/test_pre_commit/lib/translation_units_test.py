@@ -69,7 +69,7 @@ def align_test() -> None:
 def align_extra_text_test() -> None:
     # Text where the master has none would be lost on rendering.
     localized = GERMAN.replace(b"<div>", b"<div>Text")
-    assert align(parse(MASTER), parse(localized)) is None
+    assert isinstance(align(parse(MASTER), parse(localized)), str)
 
 
 def render_test() -> None:
@@ -107,6 +107,7 @@ def render_changed_markup_test() -> None:
         ("//evil.example", False),
         ("\\\\evil.example", False),
         ("/\\evil.example", False),
+        ("https://[::1", False),
     ],
 )
 def render_link_test(link: str, *, safe: bool) -> None:
@@ -335,6 +336,14 @@ def render_html_entities_test() -> None:
     assert page.findtext("p") == 'A\xa0&<"'
 
 
+def render_attribute_entities_test() -> None:
+    master = parse(b'<html><figure><img src="/a&amp;b.png" alt="A"/></figure></html>')
+    pairs = {Unit("/a&b.png", "@src"): "/a&amp;b.png", Unit("A"): "B&nbsp;C"}
+    page = render(master, pairs)
+    assert page.xpath("string(figure/img/@alt)") == "B\xa0C"
+    assert page.xpath("string(figure/img/@src)") == "/a&amp;b.png"
+
+
 def page_with_texts_test() -> None:
     page = parse(b'<html><body><p>Hello</p></body><text id="a">A</text></html>')
     assert extract(page) == [Unit("Hello"), Unit("A")]
@@ -351,7 +360,7 @@ def align_keyed_test() -> None:
 
 def align_keyed_changed_markup_test() -> None:
     changed = TEXTS_DE.replace(b"<a href", b"<strong>!</strong><a href")
-    assert align(parse(TEXTS), parse(changed)) is None
+    assert isinstance(align(parse(TEXTS), parse(changed)), str)
 
 
 def render_keyed_test() -> None:

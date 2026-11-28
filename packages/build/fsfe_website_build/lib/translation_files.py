@@ -22,6 +22,7 @@ from fsfe_website_build.lib.translation_priorities import PRIORITIES_AND_SEARCHE
 from fsfe_website_build.lib.translation_sync import (
     SYNCED_BY,
     last_sync,
+    render_error,
     sync_pair,
     synced,
     template,
@@ -72,6 +73,17 @@ def _load(path: Path) -> polib.POFile:
     # polib silently drops entries it can't parse, which msgfmt rejects.
     run_command(["msgfmt", "--output-file=/dev/null", str(path)])
     return polib.pofile(str(path), wrapwidth=0)
+
+
+def master_of(po_path: Path) -> Path:
+    """Return the master a PO file in translations/ translates."""
+    stem = po_path.relative_to(TRANSLATIONS).with_suffix("").with_suffix("")
+    return stem.with_suffix(f".en{stem.suffix}")
+
+
+def unpublishable(po_path: Path) -> str | None:
+    """Return why the sync would refuse to publish the PO file's translations."""
+    return render_error(parse(master_of(po_path)), _load(po_path))
 
 
 def _save(path: Path, po: polib.POFile) -> None:

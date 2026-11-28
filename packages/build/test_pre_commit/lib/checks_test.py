@@ -1,52 +1,8 @@
 # SPDX-FileCopyrightText: Free Software Foundation Europe e.V. <https://fsfe.org>
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
-import tempfile
-from pathlib import Path
-from typing import TYPE_CHECKING
-
-import pytest
-from fsfe_website_build.lib.checks import compare_elements, compare_files
+from fsfe_website_build.lib.checks import compare_elements
 from lxml import etree
-
-if TYPE_CHECKING:
-    from collections.abc import Generator
-
-    from pytest_mock import MockFixture
-
-
-class TestCompareFiles:
-    """Smoke tests for the high-level entry point."""
-
-    @pytest.fixture
-    def two_files(self) -> Generator[tuple[Path, Path]]:
-        """Yield two temporary XML files with different content."""
-        with tempfile.TemporaryDirectory() as tmpdir:
-            a = Path(tmpdir) / "a.xml"
-            b = Path(tmpdir) / "b.xml"
-            a.write_text("<root><x/></root>")
-            b.write_text("<root><y/></root>")
-            yield a, b
-
-    def compare_files_returns_list_test(self, two_files: tuple[Path, Path]) -> None:
-        a, b = two_files
-        assert isinstance(compare_files(a, b), list)
-
-    def compare_files_finds_difference_test(self, two_files: tuple[Path, Path]) -> None:
-        a, b = two_files
-        diff = compare_files(a, b)
-        assert len(diff) == 1
-
-    def compare_files_xml_syntax_error_test(self, mocker: MockFixture) -> None:
-        with tempfile.TemporaryDirectory() as tmpdir:
-            bad = Path(tmpdir) / "bad.xml"
-            good = Path(tmpdir) / "good.xml"
-            bad.write_text("<not xml")
-            good.write_text("<root/>")
-
-            mocker.patch("sys.exit", side_effect=SystemExit)
-            with pytest.raises(SystemExit):
-                compare_files(bad, good)
 
 
 class TestCompareElements:

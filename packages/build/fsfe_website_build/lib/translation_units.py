@@ -29,7 +29,7 @@ from fsfe_website_build.lib.checks import compare_elements
 from fsfe_website_build.lib.translation_structure import STRUCTURE_WHITELIST
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Iterable, Iterator
     from pathlib import Path
 
 TRANSLATOR = "translator"
@@ -52,7 +52,7 @@ _LINKS = "//@href | //@src"
 # Attributes are often swept across a master and its translations with only the
 # master's version bumped. Older masters predate <translator>, which was added
 # without a version bump.
-_ALIGN_WHITELIST = {"//*/@*", f"/*/{TRANSLATOR}"}
+_ALIGN_WHITELIST = frozenset({"//*/@*", f"/*/{TRANSLATOR}"})
 
 
 @dataclass(frozen=True)
@@ -265,10 +265,16 @@ def extract(master: etree._Element) -> list[Unit]:
     return units
 
 
-def misalignment(master: etree._Element, localized: etree._Element) -> str | None:
+def misalignment(
+    master: etree._Element,
+    localized: etree._Element,
+    ignored: Iterable[str] = _ALIGN_WHITELIST,
+) -> str | None:
     """Return why the translation doesn't line up with the master, or None if it does.
 
     A keyed file's strings are paired by id, and each must line up on its own.
+    The structure check ignores fewer parts, as a hand-written page is published
+    with its own attributes.
     """
     if is_keyed(master):
         for _, ours in _keyed(master):
@@ -276,15 +282,11 @@ def misalignment(master: etree._Element, localized: etree._Element) -> str | Non
             if (
                 theirs is not None
                 and _inner(theirs)
-                and (
-                    errors := compare_elements(
-                        _bare(ours), _bare(theirs), _ALIGN_WHITELIST
-                    )
-                )
+                and (errors := compare_elements(_bare(ours), _bare(theirs), ignored))
             ):
                 return f"<{KEYED} id={ours.get('id')!r}>: {errors[0]}"
         return None
-    if errors := compare_elements(_bare(master), _bare(localized), _ALIGN_WHITELIST):
+    if errors := compare_elements(_bare(master), _bare(localized), ignored):
         return errors[0]
     if extra := _text_paths(localized) - _text_paths(master):
         return f"Text where the master has none: {min(extra)}"

@@ -16,6 +16,7 @@ from fsfe_website_build.lib.misc import (
     get_basepath,
     get_version,
 )
+from fsfe_website_build.lib.translation_structure import STRUCTURE_WHITELIST
 
 if TYPE_CHECKING:
     import multiprocessing.pool
@@ -44,23 +45,6 @@ def _job(master: Path, other: Path, whitelist: set[str]) -> str | None:
 
 def check(files: list[Path], pool: multiprocessing.pool.Pool) -> tuple[bool, str]:
     """Check for xml structure differences."""
-    whitelist = {
-        "//a/@href",  # we often link to different languages
-        "//*/@alt",  # alt text for a variety of elements
-        "//a/@title",  # link titles can be translated
-        "//discussion/@href",  # Mastodon links can be in different langs
-        "//input[@name='language']",  # Input language types
-        "//label[@for='address']",  # some input labels that need translating
-        "//label[@for='email']",
-        "//label[@for='name']",
-        "//label[@for='phone']",
-        "//label[@for='zip']",
-        "//input/@placeholder",
-        "//*/@aria-label",
-        "//source/@src",  # videos can have different links
-        "//track/@label",  # Language label, used in some track elements
-        "//track/@srclang",  # Languages, used in some track elements
-    }
     groups: defaultdict[tuple[Path, str], list[Path]] = defaultdict(list)
     forbidden_fileregex = re.compile(r"^fsfe\.org/news/([0-9]{4}|nl)/.*")
     for file in [file for file in files if not forbidden_fileregex.match(str(file))]:
@@ -77,7 +61,9 @@ def check(files: list[Path], pool: multiprocessing.pool.Pool) -> tuple[bool, str
                 else paths
             )
             tasks.extend(
-                (master, path, whitelist) for path in translations if path != master
+                (master, path, STRUCTURE_WHITELIST)
+                for path in translations
+                if path != master
             )
         else:
             logger.warning(

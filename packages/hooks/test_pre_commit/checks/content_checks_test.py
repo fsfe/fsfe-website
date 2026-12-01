@@ -12,6 +12,7 @@ from fsfe_website_hooks.checks.stage1_general import (
     check_plain_email,
     check_style_attrib,
     check_style_elem,
+    check_text_ids,
     check_translators,
     check_versions,
 )
@@ -41,6 +42,7 @@ BAD = [
     (check_style_attrib, b'<html><p style="color: red;">a</p></html>'),
     (check_style_elem, b"<html><style>p {}</style></html>"),
     (check_translators, b"<html><translator>Jane</translator><body/></html>"),
+    (check_text_ids, b'<textset><text id="a">A</text><text id="a">B</text></textset>'),
     (check_versions, b"<html><version>one</version></html>"),
 ]
 

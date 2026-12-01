@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <data>
   <version>5</version>
   <!-- ALL STATIC TEXTS -->
@@ -54,11 +54,8 @@
 	y hacer otras contribuciones.
   </text>
   <text id="very-outdated">
-    La traducción de esta página está muy desactualizada, por lo que se 
-	muestra la versión en inglés. Ayúdanos a 
-	traducir esta y otras páginas de fsfe.org, para que las 
-	personas puedan leer nuestro mensaje en su lengua materna.
-  <a href="/contribute/translators/translators.html">Ayúdanos a 
+	La traducción de esta página está muy desactualizada, por lo que se 
+	muestra la versión en inglés. <a href="/contribute/translators/translators.html">Ayúdanos a 
 	traducir</a> esta y otras páginas de fsfe.org, para que las 
 	personas puedan leer nuestro mensaje en su lengua materna.
   </text>
@@ -133,32 +130,18 @@
   <text id="no-upcoming-events">No hay eventos previstos relacionados con Ada y Zangemann.</text>
   <!-- Sidebars -->
   <text id="our-work">Nuestro trabajo</text>
-  <text id="our-work-intro">
-    Como organización no gubernamental sin ánimo de lucro,
-Free Software Foundatioon Europe trabaja para crear conciencia general y apoyo al
-Software Libre y los Estándares Abiertos en la política, las empresas, las leyes y la sociedad
-en su conjunto.
-  <p>Como organización no gubernamental sin ánimo de lucro,
+  <text id="our-work-intro"><p>Como organización no gubernamental sin ánimo de lucro,
 Free Software Foundatioon Europe trabaja para crear conciencia general y apoyo al
 Software Libre y los Estándares Abiertos en la política, las empresas, las leyes y la sociedad
 en su conjunto.</p>
-  </text>
+</text>
   <text id="about-fsfe">Acerca de la FSFE</text>
   <text id="about-fsfe-intro">
-    
-      La Free Software Foundation Europe se dedica a promocionar el Software Libre
-        y trabajar por la libertad en la sociedad digital emergente.
-      
-      
-        El acceso al software determina quién puede participar en una sociedad digital.
-        Las libertades de usar, estudiar, compartir y mejorar el software permiten una participación equitativa,
-        y son extremadamente importantes.
-    
-  <p>
+      <p>
         La Free Software Foundation Europe se dedica a promocionar el Software Libre
         y trabajar por la libertad en la sociedad digital emergente.
       </p>
-    <p>
+      <p>
         El acceso al software determina quién puede participar en una sociedad digital.
         Las libertades de usar, estudiar, compartir y mejorar el software permiten una participación equitativa,
         y son extremadamente importantes.
@@ -174,13 +157,7 @@ en su conjunto.</p>
   <text id="donate">Donar</text>
   <text id="donate-paragraph">
     La Free Software Foundation Europe es una organización no gubernamental sin ánimo de lucro. 
-    Nuestro trabajo es posible gracias a
-    posible gracias a una comunidad de
-    voluntarios y
-    donantes. Sus donaciones son fundamentales para nuestra
-    fuerza y autonomía. Nos permiten seguir trabajando por el Software Libre
-    donde sea necesario y ser una voz independiente.
-  <a href="/about/ourwork.html">Nuestro trabajo</a> es posible gracias a
+    <a href="/about/ourwork.html">Nuestro trabajo</a> es posible gracias a
     posible gracias a una comunidad de
     <a href="/contribute/contribute.html">voluntarios</a> y
     <a href="/donate/thankgnus.html">donantes</a>. Sus donaciones son fundamentales para nuestra
@@ -188,8 +165,8 @@ en su conjunto.</p>
     donde sea necesario y ser una voz independiente.
  </text>
   <text id="followup/press-header">Mantente informado</text>
-  <text id="followup/press-paragraph">La mejor forma de mantenerte al día es suscribirte a nuestros comunicados de prensa o a nuestras últimas noticias. También puedes ponerte en contacto con nuestro 
- equipo de prensa a través de press@fsfe.org.<a href="/press/press.html">comunicados de prensa</a> o a nuestras <a href="/news/index.html">últimas noticias</a>. También puedes ponerte en contacto con nuestro 
+  <text id="followup/press-paragraph">
+	La mejor forma de mantenerte al día es suscribirte a nuestros <a href="/press/press.html">comunicados de prensa</a> o a nuestras <a href="/news/index.html">últimas noticias</a>. También puedes ponerte en contacto con nuestro 
     equipo de prensa a través de <email mailto="yes">press@fsfe.org</email>.
  </text>
   <!-- pdfreaders.org -->

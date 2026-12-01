@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <data>
   <version>3</version>
   <!-- ALL STATIC TEXTS -->
@@ -32,9 +32,7 @@
   <text id="translator3b">Originaltext</text>
   <text id="translator3c">.</text>
   <text id="permission">
-    Sofern nicht anders angegeben, unterliegt der Inhalt dieser Seite der Creative Commons Attribution Share-Alike 4.0 Lizenz (CC-BY-SA 4.0).
-    Weitere Informationen finden Sie in unseren Richtlinien zur Lizenzierung von Website-Inhalten.
-  <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution Share-Alike 4.0 Lizenz (CC-BY-SA 4.0)</a>.
+    Sofern nicht anders angegeben, unterliegt der Inhalt dieser Seite der <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution Share-Alike 4.0 Lizenz (CC-BY-SA 4.0)</a>.
     Weitere Informationen finden Sie in unseren <a href="/about/license-policy.html">Richtlinien zur Lizenzierung</a> von Website-Inhalten.
 </text>
   <text id="js-licences">JavaScript-Lizenzen</text>
@@ -44,25 +42,17 @@
   </text>
   <!-- followed by "translator3b" + . -->
 <text id="outdated-2">
-     Bitte hilf uns, diese und andere Seiten auf fsfe.org
-  zu übersetzen, damit alle unsere Informationen in ihrer
-  Muttersprache lesen können.
-  <a href="/contribute/translators/translators.html">Seiten auf fsfe.org
+  Bitte hilf uns, diese und andere <a href="/contribute/translators/translators.html">Seiten auf fsfe.org
   zu übersetzen</a>, damit alle unsere Informationen in ihrer
   Muttersprache lesen können.
 </text>
   <text id="notranslation">
-    Diese Seite wurde bisher noch nicht übersetzt. Bitte hilf uns, diese
-  und andere Seiten
-  auf fsfe.org zu übersetzen, damit alle unsere Informationen in
-  ihrer Muttersprache lesen können.
-  <a href="/contribute/translators/translators.html">Seiten
+  Diese Seite wurde bisher noch nicht übersetzt. Bitte hilf uns, diese
+  und andere <a href="/contribute/translators/translators.html">Seiten
   auf fsfe.org zu übersetzen</a>, damit alle unsere Informationen in
   ihrer Muttersprache lesen können.
 </text>
-  <text id="under-construction">
-    Warnung: Diese Seite ist unter Bearbeitung. Bitte übersetze sie nicht, da sie noch stark verändert wird.
-  <strong>Warnung: </strong>Diese Seite ist unter Bearbeitung. Bitte übersetze sie nicht, da sie noch stark verändert wird.
+  <text id="under-construction"><strong>Warnung: </strong>Diese Seite ist unter Bearbeitung. Bitte übersetze sie nicht, da sie noch stark verändert wird.
   </text>
   <text id="project-complete">Dieses Projekt wurde erfolgreich abgeschlossen. Diese Seiten dienen als Archiv für die darauf befindlichen Informationen.  </text>
   <!-- Menu, Navigation, Buttons -->
@@ -127,34 +117,22 @@
   <!-- Sidebars -->
 <text id="our-work">Unsere Arbeit</text>
   <text id="our-work-intro">
-    Als gemeinnützige Nichtregierungsorganisation arbeiten wir daran, allgemeines Verständnis von und Unterstützung für Freie Software und Offene Standards in Politik, Wirtschaft, Recht und der Gesellschaft als Ganzes zu schaffen.
   <p>Als gemeinnützige Nichtregierungsorganisation arbeiten wir daran, allgemeines Verständnis von und Unterstützung für Freie Software und Offene Standards in Politik, Wirtschaft, Recht und der Gesellschaft als Ganzes zu schaffen.</p>
-  </text>
+</text>
   <text id="about-fsfe">Über die FSFE</text>
   <text id="about-fsfe-intro">
-    
-      Die Free Software Foundation Europe ist ein gemeinnütziger Verein, der
-    Menschen im selbstbestimmten Umgang mit Technik unterstützt.
-  
-  
-    Software beeinflusst sämtliche Bereiche unseres Lebens. Es ist wichtig,
-    dass diese Technik uns hilft, statt uns einzuschränken. Freie Software gibt
-    allen das Recht, Programme für jeden Zweck zu verwenden, zu verstehen, zu
-    verbreiten und zu verbessern. Diese Freiheiten stärken andere Grundrechte
-    wie die Redefreiheit, die Pressefreiheit und das Recht auf Privatsphäre.
-    
   <p>
     Die Free Software Foundation Europe ist ein gemeinnütziger Verein, der
     Menschen im selbstbestimmten Umgang mit Technik unterstützt.
   </p>
-    <p>
+  <p>
     Software beeinflusst sämtliche Bereiche unseres Lebens. Es ist wichtig,
     dass diese Technik uns hilft, statt uns einzuschränken. Freie Software gibt
     allen das Recht, Programme für jeden Zweck zu verwenden, zu verstehen, zu
     verbreiten und zu verbessern. Diese Freiheiten stärken andere Grundrechte
     wie die Redefreiheit, die Pressefreiheit und das Recht auf Privatsphäre.
   </p>
-  </text>
+</text>
   <!-- Motivational texts for fellowship, support or donations -->
 
 
@@ -167,14 +145,7 @@
   <text id="donate">Spenden</text>
   <text id="donate-paragraph">
     Die Free Software Foundation Europe ist eine gemeinnützige
-    Nichtregierungsorganisation. Unsere Arbeit
-    wird durch eine Gemeinschaft von
-    ehrenamtlichen Mitarbeitern und
-    Spendern ermöglicht. Deine Spenden
-    sind essenziell für unsere Stärke und Unabhängigkeit. Sie ermöglichen
-    es uns, weiterhin für Freie Software zu arbeiten, wo immer das nötig
-    ist, und machen uns zu einer unabhängigen Stimme.
-  <a href="/about/ourwork.html">Unsere Arbeit</a>
+    Nichtregierungsorganisation. <a href="/about/ourwork.html">Unsere Arbeit</a>
     wird durch eine Gemeinschaft von
     <a href="/contribute/contribute.html">ehrenamtlichen Mitarbeitern</a> und
     <a href="/donate/thankgnus.html">Spendern</a> ermöglicht. Deine Spenden

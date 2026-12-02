@@ -7,7 +7,7 @@ dependencies = ["fsfe-website-build", "fsfe-website-hooks"]
 
 [dependency-groups]
 dev = [
-  "lefthook",  # pre-commit hook,
+  "lefthook",  # pre-commit hook
   "pyright",  # python typechecker
   "pytest",  # python test runner
   "pytest-cov",  # coverage reports for python coverage

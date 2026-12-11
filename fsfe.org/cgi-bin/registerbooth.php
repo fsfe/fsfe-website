@@ -1,5 +1,11 @@
 <?php
 
+// Value the hidden field "formtime" has by default in the XHTML.
+// The JavaScript replaces it with the seconds elapsed; if it arrives unchanged, JS did not run.
+const FORMTIME_DEFAULT = '2001-10-25T12:34:00Z';
+// Minimum seconds a person needs to fill in the form
+const MIN_SECONDS = 4;
+
 function send_email($name, $email, $experience, $material, $eventdescription, $city, $country, $startdate, $people, $address, $notes, $personalinfo)
 {
     $url = 'https://helpdesk.fsfe.org/api/conversations';
@@ -77,8 +83,34 @@ if ('POST' == $_SERVER['REQUEST_METHOD']) {
         exit('The supplied data is incorrect. Please use the back button of the browser to return to the form.');
     }
     if ('nospam' != $_POST['email']) {
-        exit('Sorry Dave.');
+        exit('Thanks Dave.');
     }
+    
+    // time trap
+    $formtime = $_POST['formtime'] ?? '';
+
+    if (FORMTIME_DEFAULT === $formtime) {
+        // The JS did not replace the value
+        if (isset($_POST['human_check']) && is_string($_POST['human_check'])) {
+            // Person without JS who saw the fallback question
+            $answer = mb_strtolower(trim($_POST['human_check']));
+            $valid  = ['europe']; // añade variantes
+            if (!in_array($answer, $valid, true)) {
+                exit('The answer to the verification question is incorrect. Please use the back button of the browser to return to the form.');
+            }
+        } else {
+            // The question was not shown, so JS was expected but did not run
+            exit('We could not verify your submission. Please reload the form with JavaScript enabled and try again.');
+        }
+    } elseif (is_string($formtime) && ctype_digit($formtime)) {
+        // JS ran: it sent the seconds elapsed
+        if ((int) $formtime < MIN_SECONDS) {
+            exit('The form was submitted too quickly. Please wait a few seconds, use the back button of the browser and submit it again.');
+        }
+    } else {
+        exit('The supplied data is incorrect. Please use the back button of the browser to return to the form.');
+    }
+    
     // sanity check all the needed fields are set
     if (
         empty($_POST['name'])

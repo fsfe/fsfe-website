@@ -1,25 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <eventset>
-  <version>1</version>
-  <event start="2025-08-15T17:00:00Z" end="2025-08-15T19:00:00Z">
+    <version>1</version>
+    <event start="2025-08-15T17:00:00Z" end="2025-08-15T19:00:00Z">
         <title>Pre-FrOSCon FSFE Community Meetup in Bonn, Germany</title>
-    <group>
-     <name>Bonn</name> 
-     <url/>
-    </group>
+        <series>froscon-2025</series>
+        <country>DE</country>
+        <city>Bonn</city>
+        <group>
+            <name>Bonn</name>
+            <url/>
+        </group>
 
-    <body>
-      <p>Mid-August is FrOSCon time! The local FSFE group in Bonn is hosting a community get-together the evening before the big event. We will have some visitors from far away (does Berlin count as far away?).<br/>
-This is also an opportunity if you can't make it to FrOSCon but still want to hang out. You are welcome either way!</p>
-     <p>See you from 19.00 at Café Bistro Pendel - reservation under Liv Dywan in case you can't find us!</p>
-    </body>
+        <body>
+            <p>Mid-August is FrOSCon time! The local FSFE group in Bonn is hosting a community get-together the evening
+                before the big event. We will have some visitors from far away (does Berlin count as far away?).
+                <br/>
+                This is also an opportunity if you can't make it to FrOSCon but still want to hang out. You are welcome
+                either way!
+            </p>
+            <p>See you from 19.00 at Café Bistro Pendel - reservation under Liv Dywan in case you can't find us!</p>
+        </body>
 
-    <link>https://wiki.fsfe.org/LocalGroups/Bonn</link>
-    <tags>
+        <link>https://wiki.fsfe.org/LocalGroups/Bonn</link>
+        <tags>
             <tag key="de">
-          Germany      </tag>
+                Germany
+            </tag>
             <tag key="meeting"/>
-      <tag key="front-page"/>
-    </tags>
-  </event>
+            <tag key="front-page"/>
+        </tags>
+    </event>
 </eventset>

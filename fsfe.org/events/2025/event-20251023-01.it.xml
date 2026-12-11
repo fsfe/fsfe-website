@@ -1,37 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
 <eventset>
-  <version>1</version>
-  <event start="2025-10-23T18:00:00Z" end="2025-10-23T19:30:00Z">
+    <version>1</version>
+    <event start="2025-10-23T18:00:00Z" end="2025-10-23T19:30:00Z">
         <title>Fine vita per Windows 10? È ora di provare Linux! a Milano, Italia</title>
-    <group>
-     <name>None</name> 
-     <url/>
-    </group>
+        <series>one-shot-2025</series>
+        <country>IT</country>
+        <city>Milano</city>
+        <group>
+            <name>None</name>
+            <url/>
+        </group>
 
-    <body>
-      <p>Invito a Milano, giovedì 23 ottobre 2025</p>
-     <p>WCon la fine del supporto per Windows 10 (ottobre 2025), molti utenti e aziende si trovano di fronte alla scelta di dismettere buoni PC o migrare a Windows 11, ma non tutti i computer sono compatibili.</p>
-        <p> L’introduzione sarà a cura di Marta Andreoli della FSFE – Free Software Foundation Europe, insieme a Marco Crotta e Valentino Spataro, volontari FSFE e professionisti Linux.</p>
-     <p>Successivamente verrà presentato il progetto <a href="https://refund4freedom.org/">Refund4Freedom</a> e gli organizzatori mostreranno come funziona un PC con Linux e come iniziare a usare Linux sul proprio computer.</p>
-  
-     <p>Partecipa a questo incontro pratico giovedì 23 ottobre 2025, dalle 18:00 alle 20:00, presso la Biblioteca Lambrate a Milano. L’evento è gratuito ma richiede registrazione (posti limitati). La sede è facilmente raggiungibile con la Metro M2 – fermata Lambrate, tram 19 e 33, e bus 54.</p>
-    <ul>
-     <p>PI partecipanti devono portare con sé:</p>
-     <li>Il proprio laptop carico</li>
- 	<li>Una chiavetta USB</li>
-	 <p>Con questi strumenti sarà possibile trasformare un hardware datato in un PC veloce. Gli esperti mostreranno come Linux offra stabilità, sicurezza ed efficienza, anche su computer non recenti.</p>
-  <p>IMPORTANTE: Effettuare un backup completo di tutti i dati su un disco esterno (da lasciare a casa), oltre a copie di email, configurazioni, password e licenze software presenti sul PC.
-Durante l’incontro verrà mostrato come avviare Linux in modalità live senza modificare il sistema, ma chi desidera installarlo dovrà avere tutti i dati salvati.</p>
-</ul>
-     <p>Let's get together with Linux è un invito a scoprire il potenziale dell'open source per ridurre i costi, prolungare la durata dell'hardware e garantire la continuità operativa.</p>
-         </body>
+        <body>
+            <p>Invito a Milano, giovedì 23 ottobre 2025</p>
+            <p>WCon la fine del supporto per Windows 10 (ottobre 2025), molti utenti e aziende si trovano di fronte alla
+                scelta di dismettere buoni PC o migrare a Windows 11, ma non tutti i computer sono compatibili.
+            </p>
+            <p>L’introduzione sarà a cura di Marta Andreoli della FSFE – Free Software Foundation Europe, insieme a
+                Marco Crotta e Valentino Spataro, volontari FSFE e professionisti Linux.
+            </p>
+            <p>Successivamente verrà presentato il progetto <a href="https://refund4freedom.org/">Refund4Freedom</a> e
+                gli organizzatori mostreranno come funziona un PC con Linux e come iniziare a usare Linux sul proprio
+                computer.
+            </p>
 
-    <link>https://caffe20.it/linux</link>
-    <tags>
+            <p>Partecipa a questo incontro pratico giovedì 23 ottobre 2025, dalle 18:00 alle 20:00, presso la Biblioteca
+                Lambrate a Milano. L’evento è gratuito ma richiede registrazione (posti limitati). La sede è facilmente
+                raggiungibile con la Metro M2 – fermata Lambrate, tram 19 e 33, e bus 54.
+            </p>
+            <ul>
+                <p>PI partecipanti devono portare con sé:</p>
+                <li>Il proprio laptop carico</li>
+                <li>Una chiavetta USB</li>
+                <p>Con questi strumenti sarà possibile trasformare un hardware datato in un PC veloce. Gli esperti
+                    mostreranno come Linux offra stabilità, sicurezza ed efficienza, anche su computer non recenti.
+                </p>
+                <p>IMPORTANTE: Effettuare un backup completo di tutti i dati su un disco esterno (da lasciare a casa),
+                    oltre a copie di email, configurazioni, password e licenze software presenti sul PC.
+                    Durante l’incontro verrà mostrato come avviare Linux in modalità live senza modificare il sistema,
+                    ma chi desidera installarlo dovrà avere tutti i dati salvati.
+                </p>
+            </ul>
+            <p>Let's get together with Linux è un invito a scoprire il potenziale dell'open source per ridurre i costi,
+                prolungare la durata dell'hardware e garantire la continuità operativa.
+            </p>
+        </body>
+
+        <link>https://caffe20.it/linux</link>
+        <tags>
             <tag key="it">
-          Italia      </tag>
+                Italia
+            </tag>
             <tag key="workshop"/>
-      <tag key="front-page"/>
-    </tags>
-  </event>
+            <tag key="front-page"/>
+        </tags>
+    </event>
 </eventset>

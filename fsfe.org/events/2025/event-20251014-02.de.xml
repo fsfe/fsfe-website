@@ -1,26 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <eventset>
-  <version>1</version>
-  <event start="2025-10-14T16:00:00Z" end="2025-10-14T19:00:00Z">
+    <version>1</version>
+    <event start="2025-10-14T16:00:00Z" end="2025-10-14T19:00:00Z">
         <title>Linux Install Party in Berlin, Germany</title>
-    <group>
-     <name>Berlin</name> 
-     <url/>
-    </group>
+        <series>one-shot-2025</series>
+        <country>DE</country>
+        <city>Berlin</city>
+        <group>
+            <name>Berlin</name>
+            <url/>
+        </group>
 
-    <body>
-      <p>Lasst uns gemeinsam Linux installieren!</p>
-     <p>Der Workshop beginnt um 18 Uhr im Kieztreff Undine, Hagenstraße 57 nahe S+U Bahnhof Lichtenberg. Wir, Mitglieder der Berliner Gruppe der FSFE und der Linux User Group LinuxWorks! werden dir dabei helfen Linux auf deinem Notebook zu installieren. Bitte erstellt vor dem Workshop ein Backup all eurer Daten.</p>
-     <p>Kosten: Freier Eintritt</p>
-    </body>
+        <body>
+            <p>Lasst uns gemeinsam Linux installieren!</p>
+            <p>Der Workshop beginnt um 18 Uhr im Kieztreff Undine, Hagenstraße 57 nahe S+U Bahnhof Lichtenberg. Wir,
+                Mitglieder der Berliner Gruppe der FSFE und der Linux User Group LinuxWorks! werden dir dabei helfen
+                Linux auf deinem Notebook zu installieren. Bitte erstellt vor dem Workshop ein Backup all eurer Daten.
+            </p>
+            <p>Kosten: Freier Eintritt</p>
+        </body>
 
-    
-    <tags>
+
+        <tags>
             <tag key="de">
-          Germany      </tag>
+                Germany
+            </tag>
             <tag key="localgroup"/>
-<tag key="workshop"/>
-      <tag key="front-page"/>
-    </tags>
-  </event>
+            <tag key="workshop"/>
+            <tag key="front-page"/>
+        </tags>
+    </event>
 </eventset>

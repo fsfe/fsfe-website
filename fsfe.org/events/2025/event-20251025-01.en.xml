@@ -1,24 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <eventset>
-  <version>1</version>
-  <event start="2025-10-25T15:00:00Z" end="2025-10-25T20:00:00Z">
+    <version>1</version>
+    <event start="2025-10-25T15:00:00Z" end="2025-10-25T20:00:00Z">
         <title>Linux install workshop and "Welcome to Sodom" movie screening in Zurich, Switzerland</title>
-    <group>
-     <name>Zurich</name> 
-     <url/>
-    </group>
+        <series>one-shot-2025</series>
+        <country>CH</country>
+        <city>Zurich</city>
+        <group>
+            <name>Zurich</name>
+            <url/>
+        </group>
 
-    <body>
-      <p>Our volunteers help people install Linux on their computers! Afterwards we will show and discuss the "Welcome to Sodom" documentary.</p>
-    </body>
+        <body>
+            <p>Our volunteers help people install Linux on their computers! Afterwards we will show and discuss the
+                "Welcome to Sodom" documentary.
+            </p>
+        </body>
 
-    <link>https://gath.io/rtltYmcuCLTEqAWlmJEHh</link>
-    <tags>
+        <link>https://gath.io/rtltYmcuCLTEqAWlmJEHh</link>
+        <tags>
             <tag key="ch">
-          Switzerland      </tag>
+                Switzerland
+            </tag>
             <tag key="localgroup"/>
-<tag key="workshop"/>
-      <tag key="front-page"/>
-    </tags>
-  </event>
+            <tag key="workshop"/>
+            <tag key="front-page"/>
+        </tags>
+    </event>
 </eventset>

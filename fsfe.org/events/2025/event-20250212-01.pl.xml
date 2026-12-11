@@ -1,27 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <eventset>
-  <version>1</version>
-  <event start="2025-02-12T17:00:00Z" end="2025-02-12T23:00:00Z">
+    <version>1</version>
+    <event start="2025-02-12T17:00:00Z" end="2025-02-12T23:00:00Z">
         <title>I Love Free Software w Warszawskim Hackerspace'ie in Warszawa, Polska</title>
-    <group>
-     <name>None</name> 
-     <url/>
-    </group>
+        <series>one-shot-2025</series>
+        <country>PL</country>
+        <city>Warszawa</city>
+        <group>
+            <name>None</name>
+            <url/>
+        </group>
 
-    <body>
-      <p>Free Software Foundation Europe's (FSFE) i <a href="https://hackerspace.pl/">Warszawski Hackerspace</a> celebrują dzień "I Love Free Software", 
-      czyli Kocham Wolne Oprogramowanie w nawiązaniu do dnia świętego Walentego. W tym roku skupiamy się na odkrywaniu ukrytych czy mniej znanych projektów. 
-      Agenda podana zostanie w najbliższych dniach</p>
-     <p> Obchody odbędą się 12 lutego 2025 r. o godzinie 18:00 (CET) w <a href="https://hackerspace.pl/">Warszawskim Hackerspace</a>, adres Hackerspace: Żelazna 103A, 01-017 Warszawa.</p>
-    </body>
+        <body>
+            <p>Free Software Foundation Europe's (FSFE) i <a href="https://hackerspace.pl/">Warszawski Hackerspace</a> celebrują
+                dzień "I Love Free Software",
+                czyli Kocham Wolne Oprogramowanie w nawiązaniu do dnia świętego Walentego. W tym roku skupiamy się na
+                odkrywaniu ukrytych czy mniej znanych projektów.
+                Agenda podana zostanie w najbliższych dniach
+            </p>
+            <p>Obchody odbędą się 12 lutego 2025 r. o godzinie 18:00 (CET) w <a href="https://hackerspace.pl/">
+                Warszawskim Hackerspace</a>, adres Hackerspace: Żelazna 103A, 01-017 Warszawa.
+            </p>
+        </body>
 
-    <link>https://hackerspace.pl/</link>
-    <tags>
+        <link>https://hackerspace.pl/</link>
+        <tags>
             <tag key="pl">Poland</tag>
             <tag key="talk"/>
             <tag key="localgroup"/>
             <tag key="ilovefs">I Love Free Software Day</tag>
             <tag key="front-page"/>
-    </tags>
-  </event>
+        </tags>
+    </event>
 </eventset>

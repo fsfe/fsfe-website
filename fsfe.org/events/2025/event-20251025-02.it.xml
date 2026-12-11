@@ -1,28 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <eventset>
-  <version>1</version>
-  <event start="2025-10-25T06:30:00Z" end="2025-10-25T11:00:00Z">
+    <version>1</version>
+    <event start="2025-10-25T06:30:00Z" end="2025-10-25T11:00:00Z">
         <title>Linux Day Pesaro 2025 in Pesaro, Italia</title>
-    <group>
-     <name>None</name> 
-     <url/>
-    </group>
+        <series>one-shot-2025</series>
+        <country>IT</country>
+        <city>Pesaro</city>
+        <group>
+            <name>None</name>
+            <url/>
+        </group>
 
-    <body>
-      <p>Ritorna, dopo un silenzio di oltre dieci anni, il Linux Day a Pesaro: il più grande evento di diffusione del software libero in Italia.</p>
-     <p>L'iniziativa si svolgerà sabato 25 ottobre, dalle ore 8.30 alle ore 13.00 presso la Biblioteca-Archivio "Vittorio Bobbato", Galleria dei Fonditori, 64 (sopra l'Ipercoop).</p>
-     <p>L'evento è aperto a tutti e non occorre registrarsi per partecipare. I talk saranno tenuti in lingua italiana.</p>
-     <p>Impossibile non parlare di Ada &amp; Zangemann e dell'importanza delle licenze aperte. Per FSFE saranno presenti Giacomo Alessandroni e Luca Bonissi, insieme all'immancabile gelato.</p>
-    </body>
+        <body>
+            <p>Ritorna, dopo un silenzio di oltre dieci anni, il Linux Day a Pesaro: il più grande evento di diffusione
+                del software libero in Italia.
+            </p>
+            <p>L'iniziativa si svolgerà sabato 25 ottobre, dalle ore 8.30 alle ore 13.00 presso la Biblioteca-Archivio
+                "Vittorio Bobbato", Galleria dei Fonditori, 64 (sopra l'Ipercoop).
+            </p>
+            <p>L'evento è aperto a tutti e non occorre registrarsi per partecipare. I talk saranno tenuti in lingua
+                italiana.
+            </p>
+            <p>Impossibile non parlare di Ada &amp; Zangemann e dell'importanza delle licenze aperte. Per FSFE saranno
+                presenti Giacomo Alessandroni e Luca Bonissi, insieme all'immancabile gelato.
+            </p>
+        </body>
 
-    <link>https://www.fanolug.org/linux-day-2025.html</link>
-    <tags>
+        <link>https://www.fanolug.org/linux-day-2025.html</link>
+        <tags>
             <tag key="it">
-          Italia      </tag>
+                Italia
+            </tag>
             <tag key="localgroup"/>
-<tag key="workshop"/>
-<tag key="meeting"/>
-      <tag key="front-page"/>
-    </tags>
-  </event>
+            <tag key="workshop"/>
+            <tag key="meeting"/>
+            <tag key="front-page"/>
+        </tags>
+    </event>
 </eventset>

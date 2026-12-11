@@ -1,28 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <eventset>
-  <version>1</version>
-  <event start="2025-07-23T18:00:00Z" end="2025-07-23T20:00:00Z">
+    <version>1</version>
+    <event start="2025-07-23T18:00:00Z" end="2025-07-23T20:00:00Z">
         <title>Fsfe Ireland Casual Meet in Dublin, Ireland</title>
-    <group>
-     <name>None</name> 
-     <url/>
-    </group>
+        <series>one-shot-2025</series>
+        <country>IE</country>
+        <city>Dublin</city>
+        <group>
+            <name>None</name>
+            <url/>
+        </group>
 
-    <body>
-      <p>Fsfe Ireland oa having a casual meeting at <br/>
-The Lombard,<br/>
-44 Pearse St,<br/>
-Dublin 2,<br/>
-D02 PX31</p>
-     <p>Come and say hi!</p>
-    </body>
+        <body>
+            <p>Fsfe Ireland oa having a casual meeting at
+                <br/>
+                The Lombard,
+                <br/>
+                44 Pearse St,
+                <br/>
+                Dublin 2,
+                <br/>
+                D02 PX31
+            </p>
+            <p>Come and say hi!</p>
+        </body>
 
-    
-    <tags>
+
+        <tags>
             <tag key="ie">
-          Ireland      </tag>
+                Ireland
+            </tag>
             <tag key="localgroup"/>
-      <tag key="front-page"/>
-    </tags>
-  </event>
+            <tag key="front-page"/>
+        </tags>
+    </event>
 </eventset>

@@ -154,7 +154,7 @@ if ('POST' == $_SERVER['REQUEST_METHOD']) {
         htmlspecialchars($_POST['notes'] ?? ''),
         htmlspecialchars($_POST['personalinfo'] ?? '')
     );
-    header('Location: https://fsfe.org/events/tools/boothregistration.html');
+    header('Location: https://test.fsfe.og/events/tools/boothregistration.html');
 } else {
     exit('An error occured.');
 }

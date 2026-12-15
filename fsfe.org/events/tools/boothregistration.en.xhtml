@@ -21,7 +21,7 @@
       </p>
     </div>
 
-    <form action="/cgi-bin/registerbooth.php" method="POST" class="fsfe-form" enctype="multipart/form-data" role="form">
+    <form id="booth-form" action="/cgi-bin/registerbooth.php" method="POST" class="fsfe-form" enctype="multipart/form-data" role="form">
       <!-- @TRANSLATORS: there is no need to translate the HTML
     attributes of the elements in this form, just the text between
     the '>' and '<'.
@@ -125,22 +125,34 @@
 		  If you have any additional notes about your booth or what you want to present there, please let us know.
       </p>
       
-      <label for="personalinfo"> Can you provide some more background about yourself?</label> 
+      <label for="personalinfo">Can you provide some more background about yourself?</label> 
       <textarea id="personalinfo" name="personalinfo"></textarea>
       <p class="help-block">
 		  Tell us a bit about you and your involvement in the Free Software community.
       </p>
-      
+
+	  <!-- Time trap -->
+	  <input type="hidden" name="formtime" value="2001-10-25T12:34:00Z" />
+
       <p class="n">
-        Please do not put anything in here:
-        <input type="text" size="40" name="url" aria-required="false"/>
+        <label for="url">Please do not put anything in here:</label>
+        <input type="text" id="url" size="40" name="url" autocomplete="off"/>
       </p>
+      
+      <noscript>
+		<div>
+			<label for="human_check">The E in FSFE stands for?</label> <!-- TODO: add the question on texts -->
+			<input type="text" id="human_check" name="human_check" autocomplete="off" />
+		</div>
+	  </noscript>
         
       <input value="Submit booth" name="submit" type="submit"/>
       <p class="help-block"><span class="star">(*)</span> indicates required fields.</p>
     </form>
 
     <p>Thank you for registering a booth!</p>
+    
+    <script src="/scripts/booth-timetrap.js"/>
 
   </body>
 <translator/>

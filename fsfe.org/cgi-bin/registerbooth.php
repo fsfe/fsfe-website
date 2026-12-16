@@ -85,7 +85,6 @@ if ('POST' == $_SERVER['REQUEST_METHOD']) {
     if ('nospam' != $_POST['email']) {
         exit('Thanks Dave.');
     }
-    
     // time trap
     $formtime = $_POST['formtime'] ?? '';
 

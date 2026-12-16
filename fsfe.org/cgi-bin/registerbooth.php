@@ -94,7 +94,7 @@ if ('POST' == $_SERVER['REQUEST_METHOD']) {
         if (isset($_POST['human_check']) && is_string($_POST['human_check'])) {
             // Person without JS who saw the fallback question
             $answer = mb_strtolower(trim($_POST['human_check']));
-            $valid  = ['europe'];
+            $valid = ['europe'];
             if (!in_array($answer, $valid, true)) {
                 exit('The answer to the verification question is incorrect. Please use the back button of the browser to return to the form.');
             }
@@ -110,7 +110,6 @@ if ('POST' == $_SERVER['REQUEST_METHOD']) {
     } else {
         exit('The supplied data is incorrect. Please use the back button of the browser to return to the form.');
     }
-    
     // sanity check all the needed fields are set
     if (
         empty($_POST['name'])

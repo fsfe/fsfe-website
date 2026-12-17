@@ -14,7 +14,7 @@
             <xsl:element name="tr">
               <xsl:element name="td">
                 <xsl:choose>
-                  <xsl:when test="@img"/>
+                  <xsl:when test="@img">
                     <xsl:element name="img">
                       <xsl:attribute name="src">
                         <xsl:value-of select="@img"/>
@@ -55,7 +55,7 @@
             <xsl:element name="tr">
               <xsl:element name="td">
                 <xsl:choose>
-                  <xsl:when test="@img"/>
+                  <xsl:when test="@img">
                     <xsl:element name="img">
                       <xsl:attribute name="src">
                         <xsl:value-of select="@img"/>

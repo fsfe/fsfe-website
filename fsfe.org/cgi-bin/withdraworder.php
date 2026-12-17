@@ -5,9 +5,12 @@ function send_email($name, $address, $zip, $city, $country, $email, $orderid, $l
     $url = 'https://helpdesk.fsfe.org/api/conversations';
     $apikey = getenv('FREESCOUT_API_KEY');
     $subject = 'Withdraw from order '.$orderid;
+
+    // Email to the person who filled the form
     $mailcustomer = '<html><body><p>Dear '.$name.',</p>';
     $mailcustomer .= '<p>we received your request to withdraw from the order '.$orderid.' we will process it as soon as possible.</p>';
     $mailcustomer .= '<p>Best,<br/>The Merchendise Team of the FSFE</p></body></html>';
+    // Internal note with all the submitted details
     $mailbody = '<html><body><p>Hello,</p><p>'.$name.' is withdrawing the order '.$orderid.'.</p>';
     $mailbody .= '<p>Please check that the following details of the order match:<br/>';
     $mailbody .= 'Address: '.$address.'<br/>';
@@ -65,6 +68,7 @@ function send_email($name, $address, $zip, $city, $country, $email, $orderid, $l
 
     return $response;
 }
+
 if ('POST' == $_SERVER['REQUEST_METHOD']) {
     // sanity check URL is not set
     if (!empty($_POST['url'])) {
@@ -72,7 +76,32 @@ if ('POST' == $_SERVER['REQUEST_METHOD']) {
     }
     // sanity check all the needed fields are set
     if (empty($_POST['name']) || empty($_POST['address']) || empty($_POST['zip']) || empty($_POST['city']) || empty($_POST['country']) || empty($_POST['email']) || empty($_POST['orderid'])) {
-        exit('The supplied data is incorrect. Please use the back button of the browser to return to the form.');
+        exit('All fields need to be filled. Please use the back button of the browser to return to the form.');
+    }
+    // sanity check the order ID has a valid format (2 letters + 10 digits)
+    $orderid = is_string($_POST['orderid']) ? trim($_POST['orderid']) : '';
+    if (!preg_match('/^[A-Za-z]{2}[0-9]{10}$/D', $orderid)) {
+        exit('The order ID has an invalid format. Please use the back button of the browser to return to the form.');
+    }
+    // sanity check email
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
+    // sanity check the email contain invalid characters
+    if (preg_match('/[${}]/', $emailid)) {
+        exit('The email address contains invalid characters. Please use the back button of the browser to return to the form.');
+    }
+    // sanity check the email format is valid
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        exit('The email address is invalid. Please use the back button of the browser to return to the form.');
+    }
+    // sanity check the domain cannot be local
+    $domain = strtolower(substr(strrchr($email, '@'), 1));
+    if (
+        false === strpos($domain, '.')
+        || 'localhost' === $domain
+        || '.localhost' === substr($domain, -10)
+        || '.local' === substr($domain, -6)
+    ) {
+        exit('Please use an email address that can receive external mail. Please use the back button of the browser to return to the form.');
     }
     $lang = substr($_POST['language'], 0, 2);
     $email_response = send_email(
@@ -81,11 +110,11 @@ if ('POST' == $_SERVER['REQUEST_METHOD']) {
         htmlspecialchars($_POST['zip']),
         htmlspecialchars($_POST['city']),
         htmlspecialchars($_POST['country']),
-        htmlspecialchars($_POST['email']),
-        htmlspecialchars($_POST['orderid']),
+        htmlspecialchars($email),
+        htmlspecialchars($orderid),
         $lang
     );
     header("Location: https://fsfe.org/order/withdrawedfromorder.{$lang}.html");
 } else {
-    exit('An error occured.');
+    exit('An error occurred.');
 }

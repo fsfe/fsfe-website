@@ -13,17 +13,24 @@
           <xsl:for-each select="/buildinfo/document/set/*[name(.)=$group]/donor">
             <xsl:element name="tr">
               <xsl:element name="td">
-                <xsl:element name="img">
-                  <xsl:attribute name="src">
-                    <xsl:value-of select="@img"/>
-                  </xsl:attribute>
-                  <xsl:attribute name="alt">
+                <xsl:choose>
+                  <xsl:when test="@img"/>
+                    <xsl:element name="img">
+                      <xsl:attribute name="src">
+                        <xsl:value-of select="@img"/>
+                      </xsl:attribute>
+                      <xsl:attribute name="alt">
+                        <xsl:value-of select="node()"/>
+                      </xsl:attribute>
+                      <xsl:attribute name="title">
+                        <xsl:value-of select="node()"/>
+                      </xsl:attribute>
+                    </xsl:element>
+                  </xsl:when>
+                  <xsl:otherwise>
                     <xsl:value-of select="node()"/>
-                  </xsl:attribute>
-                  <xsl:attribute name="title">
-                    <xsl:value-of select="node()"/>
-                  </xsl:attribute>
-                </xsl:element>
+                  </xsl:otherwise>
+                </xsl:choose>
               </xsl:element>
               <xsl:element name="td"><xsl:value-of select="@amount"/> €
               </xsl:element>
@@ -47,17 +54,24 @@
           <xsl:for-each select="/buildinfo/document/set/*[name(.)=$group]/donor">
             <xsl:element name="tr">
               <xsl:element name="td">
-                <xsl:element name="img">
-                  <xsl:attribute name="src">
-                    <xsl:value-of select="@img"/>
-                  </xsl:attribute>
-                  <xsl:attribute name="alt">
+                <xsl:choose>
+                  <xsl:when test="@img"/>
+                    <xsl:element name="img">
+                      <xsl:attribute name="src">
+                        <xsl:value-of select="@img"/>
+                      </xsl:attribute>
+                      <xsl:attribute name="alt">
+                        <xsl:value-of select="node()"/>
+                      </xsl:attribute>
+                      <xsl:attribute name="title">
+                        <xsl:value-of select="node()"/>
+                      </xsl:attribute>
+                    </xsl:element>
+                  </xsl:when>
+                  <xsl:otherwise>
                     <xsl:value-of select="node()"/>
-                  </xsl:attribute>
-                  <xsl:attribute name="title">
-                    <xsl:value-of select="node()"/>
-                  </xsl:attribute>
-                </xsl:element>
+                  </xsl:otherwise>
+                </xsl:choose>
               </xsl:element>
               <xsl:element name="td">
                 <xsl:if test="@since">

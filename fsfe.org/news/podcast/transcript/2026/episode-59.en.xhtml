@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html>
+ <version>3</version>
+<head>
+<title>Transcript SFP#59</title>
+</head>
+<body>
+  
+<h1>SFP#59: Join a digital sovereign social network!</h1>
+
+<p><a href="/news/podcast/2026/episode-59.html">SFP#59: Join a digital sovereign social network!</a></p>
+  
+<pre class="transcript">
+<div class="content-centered"><h1 class="post-title"><a>Back to the episode SFP#59</a></h1>
+
+WEBVTT
+
+00:00.000 --> 00:19.660
+Hello and welcome to the Software Freedom Podcast thank you so much for listening to this podcast
+
+00:19.660 --> 00:25.400
+then without you and your support this podcast would not be possible thank you very much dear
+
+00:25.400 --> 00:31.800
+listener this podcast is brought to you by the Free Software Foundation Europe we are a charity that
+
+00:31.800 --> 00:39.180
+empowers users to control technology today I'm here with my colleague Tobias Diekershoff. Hello Tobias and
+
+00:39.180 --> 00:45.800
+nice to have you on the Software Freedom Podcast yeah hello Bonnie nice to be back how are you I'm
+
+00:45.800 --> 00:52.400
+fine I'm really enjoying Berlin at the moment but I'm not only joined by Tobias I'm also joined by
+
+00:52.400 --> 00:59.300
+Liv Dywan. Liv is one of our coordinators from the FSFE Women's group and you are also part of the
+
+00:59.300 --> 01:06.120
+Rhineland local group in Germany right. Yes, that's right hey Bonnie happy to be here we're here to
+
+01:06.120 --> 01:14.320
+chat about the Fediverse. This was actually brought to us by Liv, right? So for me what kind of triggered
+
+01:14.320 --> 01:26.040
+this thought was earlier this year there was the GNP which is a chaos event so GNP stands for
+
+01:26.040 --> 01:36.460
+"Gulasch Programming Night". So for those you might know the Chaos Communication Congress it's somewhat
+
+01:36.460 --> 01:45.540
+similar but smaller and takes place in cultural in Germany and so there were a bunch of talks about
+
+01:45.540 --> 01:55.040
+different things that can be implemented say if you've used something like GitHub for Free Software
+
+01:55.040 --> 02:02.360
+hosting there for instances Forgejo which is a federated way to host source code sort of similar
+
+02:02.360 --> 02:10.620
+to how activity pub can do that for for social media for instance so it's a bit more specific in that
+
+02:10.620 --> 02:19.340
+context it also mentioned for example peer tube peer tube I think is probably one of the more well
+
+02:19.340 --> 02:26.960
+known ones because this is for video streaming or video hosting say you have your own video server
+
+02:26.960 --> 02:35.480
+you can upload things you can share you can also follow another instance so if you're thinking mastodon
+
+02:35.480 --> 02:45.480
+i can put my messages in there I can share links and so on peer tube is like the video version of it
+
+02:45.480 --> 02:53.120
+and what I found even more exciting there's even a bunch of examples that I've never seen myself so I'm like
+
+02:53.120 --> 03:00.880
+i consider myself fairly well informed and kind of curious about technology but there's even more
+
+03:00.880 --> 03:09.860
+stuff so there's even platforms for instance for um secondhand markets and trading things online which
+
+03:09.860 --> 03:17.580
+until recently I only knew from closed social networks which for me personally is tricky because
+
+03:17.580 --> 03:25.740
+i prefer to be you know not so dependent on bigger companies dominating these markets especially if
+
+03:25.740 --> 03:30.520
+it's something where say essentially anyone should be able to say you know I have some clothes I'm not
+
+03:30.520 --> 03:38.380
+wearing anymore maybe I can't give them to somebody else essentially the version of say a flea market or a
+
+03:38.380 --> 03:47.460
+garage sale and that can also done through the Fediverse way of doing things so I'm like we should do
+
+03:47.460 --> 03:53.560
+more of that that is awesome was this the reason why you came up with the topic because you were like oh there's
+
+03:53.560 --> 04:02.620
+way more than mastodon to it that's kind of like I guess have this this you know this inner fire that's like why is it
+
+04:02.620 --> 04:10.560
+that that I hear people say there's like platform a b and c and that's it right we don't have any more besides that
+
+04:10.560 --> 04:18.500
+we're kind of locked in and like it is actually this there's a lot of things we can we can do and
+
+04:18.500 --> 04:25.200
+maybe the main reason people think we are kind of locked in that way is because we're not talking about
+
+04:25.200 --> 04:32.580
+it enough and I mean the podcast is also a great way I think to discuss these things because I mean
+
+04:32.580 --> 04:40.300
+maybe I'm not following all the people on social media for instance and like some people give those
+
+04:40.300 --> 04:49.840
+talks I didn't know them on on social media yet for instance and it's a great way I think to in in the
+
+04:49.840 --> 04:57.900
+way that I appreciate the fediverse as a concept I think looking at different channel also gives me more
+
+04:57.900 --> 05:05.640
+chances to learn about new things so this is also why I like the podcast anyway thank you so mastodon
+
+05:05.640 --> 05:12.660
+and also the fediverse runs on the activity pub as a protocol and yeah let's start with that what
+
+05:12.660 --> 05:21.640
+actually is activity pub so for one thing I think that what activity pub is in the end shouldn't really
+
+05:21.640 --> 05:27.880
+matter I mean it's a language that the software is using to communicate with each other and
+
+05:27.900 --> 05:35.420
+for the users it doesn't matter right so we could exchange the protocol underneath the fediverse
+
+05:35.420 --> 05:42.640
+and it would still be the fediverse but would that really work actually it did it did already it did
+
+05:42.640 --> 05:52.160
+already I joined the fediverse in 2008 2009 and back then the fediverse was basically identica maybe
+
+05:52.160 --> 06:01.040
+somebody had heard of that of our listeners and back then identica was using a protocol called ostatus
+
+06:01.040 --> 06:11.780
+and then somewhere around 2016 the community had grown and community had learned that while ostatus was
+
+06:11.780 --> 06:19.600
+working it was also not a standard so there was a push to create an open standard for social networking
+
+06:19.600 --> 06:29.060
+and the w3c got a working group to work on that that was a social web working group and what came out was
+
+06:29.060 --> 06:37.200
+activity pub so activity pub is an open standard that defines how social media platforms should communicate
+
+06:37.200 --> 06:45.140
+so that the users of all those different platforms can interact with each other so we already had that switch
+
+06:45.140 --> 06:51.960
+from the protocol point we now have an open standard to do that and maybe we come to the conclusion that
+
+06:51.960 --> 06:59.160
+this open standard is not fulfilling all of our needs and we can then define a new standard and go with that
+
+06:59.160 --> 07:06.780
+but would it work to have two different protocols working there like activity pub and something else
+
+07:06.780 --> 07:15.280
+yes it does so friendica does it I mean friendica is around since 2010 back then all of the projects had their own
+
+07:15.280 --> 07:23.280
+protocols friendica has had their own protocol identica and status net had their own protocol and something called diaspora
+
+07:23.280 --> 07:31.060
+had their own protocol and still have and friendica we came early to the conclusion that having only our own protocol
+
+07:31.060 --> 07:39.560
+is kind of nice but also makes you a very small niche right and it is much more fun to communicate with others as well so
+
+07:39.560 --> 07:47.500
+we implemented first o status and then later the diaspora protocol to be able to communicate with
+
+07:47.500 --> 07:54.680
+those other networks as well and it worked so basically how can I as a person who has hardly any knowledge
+
+07:54.680 --> 08:01.220
+on this topic of what the pediverse is I mean I do know some parts I know that it's run by activity pub
+
+08:01.220 --> 08:06.520
+as a protocol I know that there are loads and loads of services I do know there's more than mastodon but
+
+08:06.520 --> 08:13.860
+so how can I imagine what the pediverse is if I try now to explain this to someone who has never heard of
+
+08:13.860 --> 08:19.480
+it before and who's like why should I join that and what's the positive there you know because I find it
+
+08:19.480 --> 08:25.740
+quite hard to grasp sometimes how many services are connected to the pediverse how all of this works
+
+08:25.740 --> 08:31.180
+how to find them how they act interact with each other because there's also that's the important
+
+08:31.180 --> 08:37.540
+part here right there's interaction so if we post a video to our peer trip channel we have one our that
+
+08:37.540 --> 08:43.840
+we host ourselves it's called media.FSFE.org and if we post a video there then it will be like also
+
+08:43.840 --> 08:48.940
+announced there in mastodon and this would also be the case if we use custom part for Software Freedom
+
+08:48.940 --> 08:54.560
+podcast which we're planning to do in the future then they will also be announced in mastodon so how
+
+08:54.560 --> 09:02.420
+does all of this work very long speech yes and I guess there is not a short answer to that but
+
+09:02.420 --> 09:11.420
+maybe to get an idea of what the pediverse is I like to think about it that I mean all of the software
+
+09:11.420 --> 09:19.740
+running the fediverse services is Free Software and one of the features of Free Software one of the
+
+09:19.740 --> 09:27.040
+four freedoms is that everybody can use it right so anybody can set up social media server with one of
+
+09:27.040 --> 09:34.620
+the softwares from the fediverse that enables you to be part of the fediverse and anybody in that sense
+
+09:34.620 --> 09:41.920
+of social beings we are is maybe something like a community and a community now can be everything
+
+09:41.920 --> 09:51.200
+from a family to I don't know all the public libraries in Germany or a government running service
+
+09:51.200 --> 09:58.740
+or a service running for citizens of a city now we're already back at mastodon but you already
+
+09:58.740 --> 10:06.480
+mentioned frendica Tobias and you are also one of the administrators and developers and maintainers of
+
+10:06.480 --> 10:17.020
+frendica so what's actually frendica so a part of being around since 2010 and thus making frendica the
+
+10:17.020 --> 10:24.220
+oldest still active developed software on the fediverse if you think about and and that comparison
+
+10:24.220 --> 10:31.380
+is really crude and not really fitting anyhow but if you think of mastodon being something similar to
+
+10:31.380 --> 10:39.260
+twitter and peer tube being something similar to youtube then maybe frendica is something similar to
+
+10:39.260 --> 10:49.480
+facebook in a sense that we have long postings so you can actually write entire letter or short paper
+
+10:49.480 --> 10:57.680
+into one posting and don't have to split that up to 250 characters long postings in a row that then
+
+10:57.680 --> 11:04.760
+i don't know now I'm really really wondering if you are actually on frendica because you like to write
+
+11:04.760 --> 11:14.860
+long posts and not on mastodon I'm actually on frendica because in 2010 I was looking for a way to not
+
+11:14.860 --> 11:22.400
+have all my postings public which was something that was not possible back then on identica and
+
+11:22.400 --> 11:30.260
+the people working on frendica back then were like yeah sure we can do that here's how so I don't like to
+
+11:30.260 --> 11:37.220
+have to share all the stuff I want to post in the public that was my initial reason for looking into
+
+11:37.220 --> 11:45.340
+alternatives to identica back then so we have public or private long postings with formatting and
+
+11:45.340 --> 11:52.800
+embedding multiple images and videos and all the stuff we have also some event organizations like
+
+11:52.800 --> 11:59.420
+you have with your account you have a calendar where you can post events so for the Berlin local
+
+11:59.420 --> 12:06.500
+group we are also using a frendica account for social media and when we have a bigger event so not
+
+12:06.500 --> 12:15.240
+our usual meetups but like doing linux presentation day at library I will post an event into the
+
+12:15.240 --> 12:22.480
+calendar which is public so that people looking onto our account and into the account calendar they
+
+12:22.480 --> 12:29.140
+will see oh there is an event and they can then use their account on whatever software to comment on
+
+12:29.140 --> 12:36.420
+our event posting like I will be there nicely and whatever and we also have discussion groups so
+
+12:36.420 --> 12:43.160
+maybe I don't know how it's called nowadays but they back then on facebook there were pages where
+
+12:43.160 --> 12:50.100
+people could connect and discuss topics and we have those discussion groups and you can also have
+
+12:50.100 --> 12:57.120
+different types of accounts like I have a personal account the FSFE Berlin account is an organizational
+
+12:57.120 --> 13:04.080
+account which automatically allows everybody who wants to follow to follow the account whereas on my
+
+13:04.080 --> 13:12.860
+private personal account I have to allow people to actually receive my postings so that's maybe it so
+
+13:12.860 --> 13:24.340
+it's something in the way of facebook maybe and maybe like from my personal viewpoint those concepts are
+
+13:24.340 --> 13:32.040
+probably similar to something that's something like facebook would provide with one distinction if I choose
+
+13:32.040 --> 13:40.980
+to post something and that is say not FSFE related but something more personal and I make it specific to
+
+13:40.980 --> 13:47.500
+followers only for instance that's one of the option I can choose when posting something or I can even say
+
+13:47.500 --> 13:56.700
+I'm sharing with certain people I want to talk to or I want to read it it will actually be between those
+
+13:56.700 --> 14:04.660
+people right it's not going to be something on some big company server that I'm hoping will be restricted
+
+14:04.660 --> 14:13.220
+but this will actually be stored in a way that's specific to those people and it doesn't have to go
+
+14:13.220 --> 14:19.700
+on to the global internet in that sense in the first place so I think in terms of in terms of the actual
+
+14:19.700 --> 14:25.920
+role of privacy that makes a big impact that maybe one doesn't necessarily consider when you know coming
+
+14:25.920 --> 14:35.360
+from other networks so it's basically like a private conversation yes this is a short break for our own
+
+14:35.360 --> 14:41.880
+cause thank you for listening to the Software Freedom Podcast working for Software Freedom and producing
+
+14:41.880 --> 14:50.120
+podcasts costs money please consider supporting us with a donation on the FSFE.org slash donate and in
+
+14:50.120 --> 14:56.940
+the show notes now I understand what you mean what actually is go to social because you already mentioned
+
+14:56.940 --> 15:08.300
+that live right so go to social is essentially filling the same role that for instance must have done
+
+15:08.300 --> 15:19.480
+is filling here so if I want to be on the fediverse I want to post whatever I'm up to but specifically this
+
+15:19.480 --> 15:31.860
+is say more resource optimized instance so in my case maybe also an example so I have this running on
+
+15:31.860 --> 15:42.740
+my own server so this is is not say a big instance with like hundreds of users but this is especially for
+
+15:42.740 --> 15:51.040
+me and I think I mentioned earlier this also has for instance matrix services on it because I use that
+
+15:51.040 --> 15:58.500
+for messaging as well and it's a light wide implementation so it also doesn't have a full web interface
+
+15:58.500 --> 16:09.300
+in it at the same time any of those usual apps can be used so the same apps on linux on android on other
+
+16:09.300 --> 16:16.340
+systems can be used so a tusky for instance something I use on my phone and that works with go to social
+
+16:16.340 --> 16:24.620
+the same as it does with mastodon for example and like if you were to follow me on my account or if i
+
+16:24.620 --> 16:30.820
+follow you you wouldn't need to know the technical difference this is just another implementation
+
+16:30.820 --> 16:39.680
+I'm getting the feeling for every social service that we know of that there is an equivalent in the
+
+16:39.680 --> 16:48.920
+fediverse is this possible yes I i guess so in the fediverse nowadays all of the let's say classical
+
+16:48.920 --> 16:57.540
+well-known big tech social media services are covered I guess the difference comes in if we're
+
+16:57.540 --> 17:07.000
+talking different formats so for example if arguably something like loops would be an example for the
+
+17:07.000 --> 17:16.460
+sort of really short and fast paced type videos which is something that other platforms have picked up
+
+17:16.460 --> 17:22.340
+meanwhile but you know there's usually once in a while there's a slightly different type that gets
+
+17:22.340 --> 17:29.260
+popular that people want and it's it's a different way of consuming the same right or if for example if
+
+17:29.260 --> 17:37.520
+you're mostly into videos we already mentioned k-tube or if you're mostly about sharing your photo
+
+17:37.520 --> 17:44.360
+collection because you love to show your photos that you take of squirrels and cats and whatever you like to
+
+17:44.360 --> 17:51.840
+share like you can do that on the other ones but i'd say they usually have a different focus on what
+
+17:51.840 --> 17:57.200
+you're consuming there and that's why there's slightly different versions of things but it's also kind
+
+17:57.200 --> 18:05.440
+of I think mirroring a trend that we see on say company owned networks usually there's something like hey
+
+18:05.440 --> 18:10.800
+let's do this like short videos are more fun we don't have time to watch something takes longer
+
+18:10.800 --> 18:19.240
+so people do that now that's I think how it works in in addition to the well-known stuff there are also
+
+18:19.240 --> 18:28.620
+crazy things like sharing 3d models on the Fediverse with a software called manifold which is a weird thing
+
+18:28.620 --> 18:37.960
+to think about for a social media platform but why not sharing 3d models right and the other big part of
+
+18:37.960 --> 18:43.920
+the Fediverse that most people don't think about is something like the good old blogs so there's a
+
+18:43.920 --> 18:51.540
+really nice plug-in for wordpress for instance to get websites that are run with the cms wordpress
+
+18:51.540 --> 19:00.400
+directly into the Fediverse so that everybody can follow the news that are posted from that wordpress
+
+19:00.400 --> 19:08.400
+blog in the Fediverse and commented on the Fediverse and suddenly you have revival of the
+
+19:08.400 --> 19:16.380
+blogosphere and you get comments back in your blog because it's on the Fediverse and people just see
+
+19:16.380 --> 19:23.060
+the posting in the stream on their social network and kind of interact with that that's it's amazing
+
+19:23.060 --> 19:28.860
+what services are there I'm I'm not questioning this I also I noted down all of them and I will link them
+
+19:28.860 --> 19:33.460
+in the show notes as you mentioned and I also will link to some other pages where you find even more
+
+19:33.460 --> 19:40.460
+services that we have not yet mentioned publicly so or that we have just hinted at like pixel bay for
+
+19:40.460 --> 19:47.020
+example the thing that I'm now wondering is so you basically are overcoming the network effect because
+
+19:47.020 --> 19:53.240
+as all of us know it's often quite hard to switch from one network to the other because you need your
+
+19:53.240 --> 19:59.140
+friends to move there with you and you need to basically it's not only you choosing a new platform
+
+19:59.140 --> 20:06.860
+it's basically all of your network needs to choose a new platform or you need to be willing to restart
+
+20:06.860 --> 20:13.940
+from scratch and rebuild your network in a new platform that's how it is with non-Fediverse social
+
+20:13.940 --> 20:20.080
+medias so with Fediverse basically you don't have this network program anymore because the network is
+
+20:20.080 --> 20:28.480
+there and you can just follow the network so yes in that sense that a new service that is in the
+
+20:28.480 --> 20:35.680
+Fediverse you can just interact with from any other parts of the Fediverse and in addition many
+
+20:35.680 --> 20:45.240
+software on the Fediverse allows you to basically move on with your entirety of the social graph so with
+
+20:45.240 --> 20:54.040
+all your contacts to a new server say I don't like the operator of the social media account I'm currently
+
+20:54.040 --> 21:01.900
+using because I don't know crazy thought but some rich guy buys the company running a social media
+
+21:01.900 --> 21:09.380
+server and he turns out to be questionable and I don't like that anymore but I have to be I have to
+
+21:09.380 --> 21:16.760
+stick on the service because I have all my 5000 friends there and they stick there so to reach
+
+21:16.760 --> 21:24.460
+them I need to stay there but on the Fediverse I could just switch to a new server and import all my
+
+21:24.460 --> 21:31.580
+contacts from all the other services back into my account and I would still be in contact with all of
+
+21:31.580 --> 21:38.380
+them would that work like can I actually re like export all of those and just connect to them from
+
+21:38.380 --> 21:46.900
+a new account the simple answer is yes and the long answer you can export the your contacts and then
+
+21:46.900 --> 21:54.200
+import them again and then the software may will make sure that you re-follow all of them wow so
+
+21:54.200 --> 22:02.000
+basically network effect goodbye in the in the best case yes that's quite cool why aren't more people
+
+22:02.000 --> 22:06.400
+joining it what do you think is there what is the challenge there because basically you can choose
+
+22:06.400 --> 22:13.940
+whatever service you are using and find the equivalent in the Fediverse I'm sure it exists if not
+
+22:13.940 --> 22:19.400
+somebody else has thought about it and it's just right now building it privately or you can start
+
+22:19.400 --> 22:26.200
+building it so what's the challenge there what do you why do you think we are not yet there to have
+
+22:26.200 --> 22:33.900
+the Fediverse everywhere I think that one of the problems is that at the moment the Fediverse is really
+
+22:33.900 --> 22:42.980
+tech savvy and there's not much content for people not interested in tech and if there's no content
+
+22:42.980 --> 22:52.360
+then why should I join a social network however nice it is if I don't get the stuff I want to see
+
+22:52.360 --> 22:59.480
+there so I think that's part of the problem and the other thing is that it's still a niche so nobody
+
+22:59.480 --> 23:06.460
+knows about the Fediverse and many people are out there explaining the Fediverse in a very technical
+
+23:06.460 --> 23:13.460
+way to explain the Fediverse because everybody who is on the Fediverse is interested in tech so we
+
+23:13.460 --> 23:20.300
+are speaking that tech language that nobody else understands and you get the picture one person i
+
+23:20.300 --> 23:27.380
+wanted to mention here because she is not a tech person and did a really nice introduction video for
+
+23:27.380 --> 23:35.660
+the Fediverse is Elena Rossini who did a five minute video called a new era of social media which is
+
+23:35.660 --> 23:43.600
+originally in english and was then translated into I don't know 20 other languages or something so
+
+23:43.600 --> 23:50.940
+you find that all on the Fediverse in the different languages and it's a five minute explainer on why
+
+23:50.940 --> 23:59.060
+the Fediverse is important for our society for democracy for empowerment and how it is different
+
+23:59.060 --> 24:05.640
+from traditional social media let's call them that way in a way that non-tech people can
+
+24:05.640 --> 24:12.240
+understand it very nice thank you very much for the hint. Is there anything as my last question
+
+24:12.240 --> 24:20.020
+that you can recommend to our listeners to do how they can help to promote the Fediverse more and
+
+24:20.020 --> 24:29.100
+yeah let other people join in in the fun network share some awesome creators people that you follow or
+
+24:29.100 --> 24:33.660
+like and anyone essentially that you like to follow and that there's stuff you like to
+
+24:33.660 --> 24:40.100
+read I do that sometimes either because somebody else reminds me like hey there's this awesome person
+
+24:40.100 --> 24:48.700
+and I should tell more people and I guess what I also do is cross post in the say and sense that say
+
+24:48.700 --> 24:56.820
+I'm in in a chat room and maybe share some links to the Fediverse to others who might not be there or
+
+24:56.820 --> 25:05.080
+what's not just a fun example like some people I realized just recently I wasn't actually in
+
+25:05.080 --> 25:12.460
+in any common channel in the Fediverse and I was mostly yeah because like we also knew each other in
+
+25:12.460 --> 25:18.340
+other channels and it's like hey wait a minute I can show you this stuff and i'll follow your stuff
+
+25:18.340 --> 25:25.840
+and that way we actually found there is more common interests but we just hadn't realized before so
+
+25:25.840 --> 25:30.980
+share the stuff you like and maybe other people will also share their stuff is what I would say
+
+25:30.980 --> 25:38.420
+i like that idea Tobias do you have something to add yeah I think just talk about it and not
+
+25:38.420 --> 25:44.340
+necessarily in the way of talk about the Fediverse and like explaining people what the Fediverse is and
+
+25:44.340 --> 25:50.780
+how great it is but as Liv said share stuff you found on the Fediverse with mentioning I just
+
+25:50.780 --> 25:55.780
+found that cool thingy on the Fediverse and here I can share it with you and have a look it's great
+
+25:55.780 --> 26:02.540
+and maybe the people you shared that cool stuff will then later come back to you and ask hey and
+
+26:02.540 --> 26:09.100
+what is that Fediverse thingy I mean it doesn't matter what the Fediverse is if you just want to
+
+26:09.100 --> 26:14.260
+share a piece of art that you saw on the Fediverse if it's public you can just
+
+26:14.340 --> 26:22.260
+send around the link to that posting and people can look at the image and be amazed by that nice
+
+26:22.260 --> 26:28.180
+artist and it doesn't matter that it was on the Fediverse but if you say it often enough that
+
+26:28.180 --> 26:34.660
+this is on the Fediverse people might ask you what's the Fediverse and then spread themselves
+
+26:34.660 --> 26:40.440
+the word about the Fediverse and the cool stuff they found on the Fediverse. Liv, Tobias thank you so
+
+26:40.440 --> 26:46.480
+much for taking the time thank you so much for talking with me about all of those great services
+
+26:46.480 --> 26:52.480
+out there about going into the details and yeah thank you so much it was a pleasure yeah thank you
+
+26:52.480 --> 26:59.820
+for having me yeah absolutely thank you so much for getting me back on the podcast very happy that
+
+26:59.820 --> 27:05.620
+this is our second episode Tobias together all right I wish you all a good day and thank you so much
+
+27:05.620 --> 27:13.480
+bye bye see you this was the Software Freedom Podcast if you liked this episode please recommend
+
+27:13.480 --> 27:19.260
+it to your friends and rate it also share what the Fediverse is with your friends please stay tuned
+
+27:19.260 --> 27:24.400
+for more inspiring conversations that explore the importance of Software Freedom and its impact
+
+27:24.400 --> 27:31.320
+in our digital lives this podcast was presented to you by the Free Software Foundation Europe we are a
+
+27:31.320 --> 27:37.440
+charity that works on promoting Software Freedom and if you like our work please consider supporting us
+
+27:37.440 --> 27:44.140
+with a donation you find more information under FSFE.org/donate thank you so much bye bye
+
+
+</div>
+
+</pre>
+
+<p><a href="/news/podcast/2026/episode-58.html">Back to the episode SFP#59</a></p>
+
+</body>
+<sidebar promo="our-work">
+
+</sidebar>
+
+<translator/>  
+  
+</html>

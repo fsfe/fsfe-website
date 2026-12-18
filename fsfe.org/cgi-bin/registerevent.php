@@ -95,11 +95,11 @@ function parse_submission()
         'location' => $location,
         'countryname' => $countryname,
         'countrycode' => $countrycode,
-        'city' => isset($_POST['city']) ? htmlspecialchars($_POST['city']): '',
+        'city' => isset($_POST['city']) ? htmlspecialchars($_POST['city']) : '',
         'tags' => isset($_POST['tags']) ? $_POST['tags'] : '',
         'lang' => isset($_POST['lang']) ? htmlspecialchars($_POST['lang']) : '',
-        'eventseries'  => isset($_POST['eventseries']) ? $_POST['eventseries'] : '',
-        'eventseriesyear'  => isset($_POST['eventseriesyear']) ? $_POST['eventseriesyear'] : ''
+        'eventseries' => isset($_POST['eventseries']) ? $_POST['eventseries'] : '',
+        'eventseriesyear' => isset($_POST['eventseriesyear']) ? $_POST['eventseriesyear'] : '',
     ];
 
     $event = eval_template('registerevent/event.php', $data);
@@ -204,13 +204,15 @@ function calculate_information($data)
             CURLOPT_USERAGENT => 'FSFE registerevent.php',
         ]);
         $response = curl_exec($curl);
-        $http_info = curl_getinfo($curl);
+        $http_code = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         curl_close($curl);
-        $decoded_response = json_decode($response, true);
-        foreach ($decoded_response as &$value) {
-            $value = json_decode(json_encode($value), true);
+        $existing_filenames = [];
+        if (200 === $http_code) {
+            $existing_filenames = array_column(json_decode($response, true), 'name');
+        } elseif (404 !== $http_code) {
+            // 404 is expected: a new year has no folder yet, and creating the file creates it.
+            $success = false;
         }
-        unset($value);
         for ($count = 1; $count <= 30; ++$count) {
             $digit = str_pad($count, 2, '0', STR_PAD_LEFT);
             $filename
@@ -221,14 +223,7 @@ function calculate_information($data)
                 .'.'
                 .$data['lang']
                 .'.xml';
-            if (
-                empty(
-                    array_filter(
-                        $decoded_response,
-                        fn ($file) => $file['name'] === $filename
-                    )
-                )
-            ) {
+            if (!in_array($filename, $existing_filenames, true)) {
                 $file_url = "https://git.fsfe.org/api/v1/repos/FSFE/fsfe-website/contents/fsfe.org/events/{$year}/{$filename}";
 
                 break;
@@ -471,10 +466,10 @@ if (
     isset($_POST['register_event'])
     and empty($_POST['spam'])
     and eval_date($_POST['startdate'])
-    and $_POST['startdate'] > date('Y-M-d', strtotime('-1 year', time()))
+    and $_POST['startdate'] > date('Y-M-d', strtotime('-2 year', time()))
     and eval_date($_POST['enddate'])
     and !stripos($_POST['email'], 'example.com')
-    and !( (strcmp($_POST['eventseries'],"oneshot")===0) && (strcmp($_POST['eventseriesyear'],"202X")===0))
+    and !((0 === strcmp($_POST['eventseries'], 'oneshot')) && (0 === strcmp($_POST['eventseriesyear'], '202X')))
 ) {
     $parsed_information = parse_submission();
     $pr_url = '';
@@ -525,10 +520,9 @@ if (
         'notice' => '', // TODO display some error code here
     ]);
 } else {
-    $error_message = "";
-    if ( (strcmp($_POST['eventseries'],"oneshot")===0) && (strcmp($_POST['eventseriesyear'],"202X")!== 0))
-    {
-        $error_message = "please,set the even series year / edition correctly";
+    $error_message = '';
+    if ((0 === strcmp($_POST['eventseries'], 'oneshot')) && (0 !== strcmp($_POST['eventseriesyear'], '202X'))) {
+        $error_message = 'please,set the even series year / edition correctly';
     }
     echo eval_xml_template('registerevent/error.en.html', [
         'notice' => $error_message,

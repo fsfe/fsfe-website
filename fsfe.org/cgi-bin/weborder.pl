@@ -43,7 +43,7 @@ binmode STDOUT,  ":encoding(UTF-8)";
 
 my $query = new CGI;
 
-if (index($query->param("email"), "example.com") != -1) {
+if (index($query->param("email"), "example.") != -1) {
     print "Content-type: text/html\n\n";
     print "<p>Invalid input!</p>\n";
     exit;

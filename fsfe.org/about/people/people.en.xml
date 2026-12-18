@@ -281,6 +281,7 @@
     <function country="FR">deputy/m</function>
     <team>core</team>
     <team>fr</team>
+    <team>ga</team>
     <email>erik.ds@fsfe.org</email>
   </person>
 
@@ -330,9 +331,11 @@
    <country>PL</country>
    <function country="PL">coordinator/m</function>
    <team>core</team>
+   <team>ga</team>
    <email>dfajfer@fsfe.org</email>
    <avatar>dfajfer.png</avatar>
    <link>https://fajfer.org</link>
+   <fediverse handle="fajfer@mastodon.social" url="https://mastodon.social/@fajfer">dfajfer@fsfe.org</fediverse>
   </person>
 
   <person id="diekershoff">
@@ -661,7 +664,7 @@
     <link>/about/people/kirschner/kirschner.html</link>
     <avatar>kirschner.jpg</avatar>
     <employee>full/m</employee>
-    <fediverse handle="kirschner@mastodon.social">mk@fsfe.org</fediverse>
+    <fediverse handle="kirschner@mastodon.social" url="https://mastodon.social/@kirschner">mk@fsfe.org</fediverse>
   </person>
 
   <person id="kneissl">
@@ -710,14 +713,18 @@
     <name>Bonnie Mehring</name>
     <function>senior-project-manager/f</function>
     <function volunteers="translators">coordinator/f</function>
+    <function country="DE">Deputy coordinator/f</function>
     <team>core</team>
     <team>care</team>
     <team>translation-coordinators</team>
     <email>bonnie@fsfe.org</email>
     <fingerprint>88A975E887CDD2BF863810490D10346737F041D9</fingerprint>
     <keyhref>/about/people/mehring/mehring-public.asc</keyhref>
+    <link>/about/people/mehring/mehring.html</link>
     <employee>part/f</employee>
     <avatar>mehring.jpg</avatar>
+    <fediverse handle="annabonnie@mastodon.social" url="https://mastodon.social/@annabonnie">bonnie@fsfe.org</fediverse>
+
   </person>
 
   <person id="lequertier">
@@ -888,6 +895,7 @@
     <employee>part/m</employee>
     <function>program-manager/m</function>
     <avatar>naeder.jpg</avatar>
+    <fediverse handle="johas@mastodon.social" url="https://mastodon.social/@johas">jn@fsfe.org</fediverse>
   </person>
 
   <person id="naranjo">
@@ -966,6 +974,18 @@
     <avatar>piana.jpg</avatar>
   </person>
 
+  <person id="pitsch">
+    <name>Alexander Pitsch</name>
+    <country>CH</country>
+    <function country="CH">deputy/m</function>
+    <team>core</team>
+    <team>ch</team>
+    <team>zurich</team>
+    <email>alexander.pitsch@fsfe.org</email>
+   <keyhref>https://keys.openpgp.org/search?q=alexander.pitsch@fsfe.org</keyhref>
+    <fingerprint>D026E765457695221D791FC11AB8541CF04E6BF2</fingerprint>
+  </person>
+
   <person id="delliott">
     <name>Darragh Elliott</name>
     <country>IE</country>
@@ -986,6 +1006,7 @@
     <keyhref>/about/people/presutti/presutti-public.asc</keyhref>
     <link>/about/people/presutti/presutti.html</link>
     <avatar>presutti.jpg</avatar>
+    <fediverse handle="dario@pan.rent" url="https://pan.rent/@dario">dario@fsfe.org</fediverse>
   </person>
 
   <person id="dipohl">
@@ -1014,7 +1035,6 @@
   <person id="poderi">
     <name>Giacomo Poderi</name>
     <country>IT</country>
-    <team>ga</team>
     <email>poderi@fsfe.org</email>
     <avatar>poderi.jpg</avatar>
   </person>
@@ -1388,6 +1408,15 @@
     <country>AT</country>
     <team>linz</team>
     <email>jzarl@fsfe.org</email>
+  </person>
+
+  <person id="zvr">
+    <name>Alexios Zavras</name>
+    <country>GR</country>
+    <team>core</team>
+    <team>gr</team>
+    <team>ga</team>
+    <email>zvr@fsfe.org</email>
   </person>
 
 </personset>

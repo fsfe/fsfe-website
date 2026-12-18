@@ -5,10 +5,10 @@
     <xsl:element name="nav">
       <xsl:attribute name="id">direct-to-top</xsl:attribute>
       <xsl:attribute name="aria-label">
-			<xsl:call-template name="fsfe-gettext">
-			<xsl:with-param name="id" select="'nav/back-to-top-label'"/>
-			</xsl:call-template>
-	  </xsl:attribute>
+        <xsl:call-template name="fsfe-gettext">
+          <xsl:with-param name="id" select="'nav/back-to-top-label'"/>
+        </xsl:call-template>
+      </xsl:attribute>
       <xsl:element name="a">
         <xsl:attribute name="href">#top</xsl:attribute>
         <xsl:call-template name="fsfe-gettext">
@@ -64,11 +64,26 @@
                 <xsl:attribute name="alt">RSS Feed</xsl:attribute>
                 <xsl:attribute name="title">RSS Feed</xsl:attribute>
               </xsl:element>
-            </xsl:element>          
+            </xsl:element>
+            <xsl:element name="a">
+              <!-- PlusOne  -->
+              <xsl:attribute name="href">
+                <xsl:text>https://www.pluseins.social/home-en</xsl:text>
+              </xsl:attribute>
+              <xsl:element name="img">
+                <xsl:attribute name="src">
+                  <xsl:value-of select="$urlprefix"/>
+                  <xsl:text>/graphics/services/pluseins.png</xsl:text>
+                </xsl:attribute>
+                <xsl:attribute name="alt">Pluseins</xsl:attribute>
+                <xsl:attribute name="title">Pluseins</xsl:attribute>
+              </xsl:element>
+            </xsl:element>
           </xsl:element>
         </xsl:element>
       </xsl:element>
-      <xsl:element name="div"><!-- 1st column -->
+      <xsl:element name="div">
+        <!-- 1st column -->
         <xsl:attribute name="id">page-info</xsl:attribute>
         <xsl:element name="div">
           <!-- Copyright notice -->
@@ -92,7 +107,8 @@
             </xsl:call-template>
           </xsl:element>
         </xsl:element>
-        <xsl:element name="div"><!-- middle column -->
+        <xsl:element name="div">
+          <!-- middle column -->
           <!-- Contact -->
           <xsl:element name="p">
             <xsl:element name="a">
@@ -165,7 +181,8 @@
             </xsl:element>
           </xsl:element>
         </xsl:element>
-        <xsl:element name="div"><!-- 3rd column-->
+        <xsl:element name="div">
+          <!-- 3rd column-->
           <!-- Link to the XHTML source -->
           <xsl:element name="p">
             <xsl:element name="a">
@@ -210,7 +227,7 @@
           <xsl:element name="p">
             <xsl:if test="/buildinfo/document/@language!=/buildinfo/@original">
               <xsl:choose>
-                <xsl:when test="/buildinfo/document/translator">
+                <xsl:when test="normalize-space(/buildinfo/document/translator)">
                   <xsl:call-template name="fsfe-gettext">
                     <xsl:with-param name="id" select="'translator1a'"/>
                   </xsl:call-template>

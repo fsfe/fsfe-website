@@ -59,14 +59,6 @@ def run(source: Path, languages: list[str], processes: int, working_dir: Path) -
             and lang_from_filename(path) in languages
         }
     )
-    all_files = {
-        # Split on null bytes, strip and then parse into path
-        path
-        for path in (Path(line.strip()) for line in all_git_tracked_files.split("\x00"))
-        if path.suffix in [".xhtml", ".xml"]
-        and len(path.suffixes) >= 2  # noqa: PLR2004
-        and lang_from_filename(path) in languages
-    }
     whitelist = [
         "//a/@href",  # we often link to different languages
         "//*/@alt",  # alt text for a variety of elements
@@ -83,8 +75,7 @@ def run(source: Path, languages: list[str], processes: int, working_dir: Path) -
         "//track/@srclang",  # Languages, used in some track elements
     ]
     groups: defaultdict[Path, list[Path]] = defaultdict(list)
-    for file in all_files:
-        path = Path(file)
+    for path in all_files:
         groups[get_basepath(path)].append(path)
 
     tasks: list[tuple[Path, Path, Iterable[str]]] = []

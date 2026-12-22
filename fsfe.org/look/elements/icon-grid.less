@@ -20,6 +20,13 @@
 
       img {
         padding: 5px;
+        
+        // round photos: always square, without distortion
+        &.img-circle {
+          width: 100%;
+          aspect-ratio: 1;
+          object-fit: cover;
+        }
       }
 
       h3 {

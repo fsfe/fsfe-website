@@ -1069,6 +1069,11 @@ ul.nav + p {
         border-bottom: none;
         padding: 0.3em 0.6em;
         color: @gray-dark;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
       }
       
       &.active a {
@@ -1080,9 +1085,7 @@ ul.nav + p {
       &:nth-child(2) a { background-color: @device-neutrality; }
       &:nth-child(3) a { background-color: @legal-education; }
       &:nth-child(4) a { background-color: @market-regulations; }
-	  &:nth-child(5) a { background-color: @pmpc; display: 
-	  -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; 
-	  line-clamp: 2; overflow: hidden; text-overflow: ellipsis; }
+	  &:nth-child(5) a { background-color: @pmpc; }
       &:nth-child(6) a { background-color: @volunteer-engagement; }
       &:nth-child(7) a { background-color: @young-generation; }     
       }
